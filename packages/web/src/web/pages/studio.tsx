@@ -14,6 +14,17 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+const brandName = "R&S Web-Design";
+
+function BrandMark({ className }: { className: string }) {
+  return (
+    <Link href="/" className={`brand-lockup ${className}`}>
+      <img src="/images/rs-monogram.png" alt="" width={420} height={171} />
+      <span>{brandName}</span>
+    </Link>
+  );
+}
+
 const packages = [
   {
     name: "Starter",
@@ -263,93 +274,86 @@ function Process() {
     </section>
   );
 }
-function Concept({ variant }: { variant: string }) {
-  return (
-    <div className={"concept " + variant}>
-      <div className="browser-bar">
-        <i />
-        <i />
-        <i />
-        <span>CONCEPT DESIGN / NOT A CLIENT PROJECT</span>
-      </div>
-      <div className="mock-nav">
-        <strong>
-          {variant === "botanical" ? "field & stem." : "the still house"}
-        </strong>
-        <span>ABOUT &nbsp; COLLECTION &nbsp; CONTACT</span>
-      </div>
-      <div className="mock-content">
-        <span className="eyebrow">
-          {variant === "botanical"
-            ? "GROW SOMETHING GOOD"
-            : "A SLOWER WAY TO STAY"}
-        </span>
-        <h3>
-          {variant === "botanical" ? (
-            <>
-              Rooted in nature.
-              <br />
-              Made for living.
-            </>
-          ) : (
-            <>
-              A little space.
-              <br />A lot of stillness.
-            </>
-          )}
-        </h3>
-        <div className="mock-pill">
-          {variant === "botanical"
-            ? "Explore the collection"
-            : "Find your escape"}{" "}
-          <ArrowRight size={11} />
-        </div>
-      </div>
-      <div className="mock-art">
-        {variant === "botanical" ? (
-          <>
-            <div className="plant-pot" />
-            <div className="plant-leaf leaf1" />
-            <div className="plant-leaf leaf2" />
-            <div className="plant-leaf leaf3" />
-          </>
-        ) : (
-          <img
-            src="/images/coast.jpg"
-            alt="Coastal landscape used in a demonstration website"
-            width="600"
-            height="400"
-            loading="lazy"
-          />
-        )}
-      </div>
-    </div>
-  );
-}
+const concepts = [
+  {
+    variant: "botanical",
+    name: "Field & Stem",
+    type: "Plant shop",
+    category: "Independent plant shop",
+    headline: "Bring the outside in.",
+    description: "Houseplants, thoughtful pots and advice to help them thrive.",
+    action: "Explore the collection",
+    nav: "Plants · Pots · Plant care",
+    image: "/images/field-and-stem.webp",
+    alt: "Houseplants in terracotta pots by a sunlit window",
+    credit:
+      "https://unsplash.com/photos/a-table-topped-with-lots-of-potted-plants-TvUmgksyJ_8",
+  },
+  {
+    variant: "retreat",
+    name: "The Still House",
+    type: "Cabin retreat",
+    category: "A woodland hideaway",
+    headline: "A stay apart.",
+    description: "An A-frame cabin made for quiet mornings and long weekends.",
+    action: "Discover the cabin",
+    nav: "The cabin · Around here",
+    image: "/images/the-still-house.webp",
+    alt: "An A-frame cabin tucked into a clearing in the woods",
+    credit:
+      "https://unsplash.com/photos/a-small-cabin-in-the-middle-of-a-forest-STB9w0fjxxc",
+  },
+] as const;
+
 function Work() {
   return (
     <section id="work" className="section work">
       <div className="container">
         <SectionHead
-          label="A FEEL FOR THE POSSIBILITIES"
-          title="Your business. A fresh perspective."
-          text="Two original design explorations, created to show what a considered website can feel like. These are concepts, not completed client projects."
+          label="HOMEPAGE CONCEPTS"
+          title="Two businesses. Two different first impressions."
+          text="A welcoming storefront and a quiet retreat, designed around different customer needs. These are design concepts, not client projects."
         />
         <div className="concept-grid">
-          <div>
-            <Concept variant="botanical" />
-            <div className="concept-caption">
-              <h3>Field & Stem</h3>
-              <span>BOTANICAL SHOP · DESIGN CONCEPT</span>
-            </div>
-          </div>
-          <div>
-            <Concept variant="retreat" />
-            <div className="concept-caption">
-              <h3>The Still House</h3>
-              <span>COASTAL RETREAT · DESIGN CONCEPT</span>
-            </div>
-          </div>
+          {concepts.map((concept, index) => (
+            <figure className="concept-figure" key={concept.variant}>
+              <div className={`concept ${concept.variant}`}>
+                <img
+                  className="concept-photo"
+                  src={concept.image}
+                  alt={concept.alt}
+                  width={1280}
+                  height={853}
+                  loading="lazy"
+                />
+                <div className="mock-nav">
+                  <strong>{concept.name}</strong>
+                  <span>{concept.nav}</span>
+                </div>
+                <div className="mock-content">
+                  <p className="mock-category">{concept.category}</p>
+                  <p className="mock-title">{concept.headline}</p>
+                  <p className="mock-description">{concept.description}</p>
+                  <span className="mock-cta">
+                    {concept.action} <ArrowRight size={13} aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+              <figcaption className="concept-caption">
+                <span className="concept-index">0{index + 1}</span>
+                <div>
+                  <h3>{concept.name}</h3>
+                  <p>{concept.type} / Homepage concept</p>
+                </div>
+                <a
+                  href={concept.credit}
+                  aria-label={`Photo source for ${concept.name}`}
+                >
+                  Photo credit <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -360,9 +364,14 @@ function About({ full = false }: { full?: boolean }) {
     <section id="about" className="section about">
       <div className="container about-grid">
         <div className="about-art">
-          <span className="big-monogram">r.</span>
+          <img
+            className="big-monogram"
+            src="/images/rs-monogram.png"
+            alt=""
+            width={420}
+            height={171}
+          />
           <span className="about-art-label">INDEPENDENT BY DESIGN</span>
-          <div className="about-signature">Ruan</div>
         </div>
         <div>
           <span className="eyebrow">THE PERSON BEHIND THE PIXELS</span>
@@ -380,9 +389,9 @@ function About({ full = false }: { full?: boolean }) {
             </h2>
           )}
           <p>
-            I’m building Ruan’s Web Design around a simple idea: a small
-            business deserves a website that feels professional, personal and
-            easy to use.
+            I’m building {brandName} around a simple idea: a small business
+            deserves a website that feels professional, personal and easy to
+            use.
           </p>
           <p>
             This is a direct, collaborative approach to web design. We start
@@ -438,7 +447,7 @@ function QuoteForm() {
     if (!form) return;
     const data = new FormData(form);
     const text =
-      "Ruan’s Web Design — project brief\n\n" +
+      `${brandName} — project brief\n\n` +
       [...data].map(([k, v]) => `${k}: ${v}`).join("\n") +
       "\n\nPreview only. This enquiry has not been sent.";
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
@@ -584,8 +593,7 @@ export default function Studio() {
       "/contact": "Start Your Website Project",
       "/privacy": "Privacy — Preview",
     };
-    document.title =
-      (titles[location] || "Page not found") + " | Ruan’s Web Design";
+    document.title = `${titles[location] || "Page not found"} | ${brandName}`;
     const meta = document.querySelector('meta[name="description"]');
     meta?.setAttribute(
       "content",
@@ -619,10 +627,7 @@ export default function Studio() {
           />
           <div className="hero-overlay" />
           <div className="hero-top">
-            <Link href="/" className="wordmark">
-              Ruan<span>’s</span>
-              <small>WEB DESIGN</small>
-            </Link>
+            <BrandMark className="hero-brand" />
             <span className="hero-top-note">INDEPENDENT WEB DESIGN STUDIO</span>
             <Link className="hero-contact" href="/contact">
               LET’S TALK <ArrowUpRight size={14} />
@@ -660,15 +665,7 @@ export default function Studio() {
         aria-label="Main navigation"
       >
         <div className="nav-inner">
-          {!home ? (
-            <Link href="/" className="small-wordmark">
-              Ruan’s <span>Web Design</span>
-            </Link>
-          ) : (
-            <Link href="/" className="nav-home">
-              RUAN’S WEB DESIGN
-            </Link>
-          )}
+          <BrandMark className="nav-brand" />
           <div className={"nav-links " + (menu ? "open" : "")}>
             {nav.map(([text, url]) => (
               <a
@@ -796,10 +793,10 @@ export default function Studio() {
       </main>
       <footer>
         <div className="container footer-inner">
-          <Link href="/" className="footer-wordmark">
-            Ruan’s <span>Web Design</span>
-          </Link>
-          <span>© {new Date().getFullYear()} Ruan’s Web Design</span>
+          <BrandMark className="footer-brand" />
+          <span>
+            © {new Date().getFullYear()} {brandName}
+          </span>
           <div>
             <Link href="/privacy">Privacy</Link>
             <a
