@@ -12,6 +12,7 @@ import {
   ArrowRight,
   PenLine,
   MapPin,
+  MessageCircle,
   type LucideIcon,
 } from "lucide-react";
 
@@ -1176,6 +1177,16 @@ export default function Studio() {
           </div>
         </div>
       </footer>
+      <a
+        className="whatsapp-float"
+        href="https://wa.me/27822090343"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <MessageCircle size={18} aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
     </>
   );
 }
