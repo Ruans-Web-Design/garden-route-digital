@@ -1159,6 +1159,18 @@ export default function Studio() {
         )}
       </main>
       <footer>
+        <div className="container footer-cta">
+          <span>Ready when you are</span>
+          <a
+            className="button"
+            href="https://wa.me/27822090343"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            WhatsApp +27 82 209 0343
+          </a>
+        </div>
         <div className="container footer-inner">
           <BrandMark className="footer-brand" />
           <span>

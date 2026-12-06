@@ -203,7 +203,7 @@ p {
   max-width: 760px;
 }
 .section {
-  padding: 72px 0;
+  padding: 48px 0;
 }
 .eyebrow {
   display: block;
@@ -419,10 +419,10 @@ p {
 }
 .intro {
   text-align: center;
-  padding: 93px 0 87px;
+  padding: 56px 0 48px;
 }
 .intro h2 {
-  margin: 21px 0 24px;
+  margin: 14px 0 14px;
   font-size: 47px;
 }
 .intro p {
@@ -446,11 +446,11 @@ p {
 }
 .section-heading {
   text-align: center;
-  margin: 0 auto 30px;
+  margin: 0 auto 20px;
   max-width: 620px;
 }
 .section-heading h2 {
-  margin: 18px 0 21px;
+  margin: 12px 0 12px;
 }
 .section-heading p {
   font-size: 14px;
@@ -552,8 +552,8 @@ p {
   display: flex;
   justify-content: center;
   gap: 35px;
-  margin-top: 43px;
-  padding-top: 25px;
+  margin-top: 28px;
+  padding-top: 20px;
   font-size: 9px;
 }
 .pricing-note span:first-child {
@@ -570,7 +570,7 @@ p {
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 60px;
+  gap: 36px;
 }
 .service-num {
   display: flex;
@@ -623,7 +623,7 @@ p {
   background: #eeeee7;
 }
 .timeline {
-  margin: 40px auto 0;
+  margin: 28px auto 0;
   max-width: 760px;
 }
 .timeline article {
@@ -631,7 +631,7 @@ p {
   display: grid;
   grid-template-columns: 66px 1fr;
   gap: 27px;
-  padding-bottom: 30px;
+  padding-bottom: 18px;
 }
 .timeline article:not(:last-child):before {
   content: "";
@@ -659,7 +659,7 @@ p {
   padding-top: 2px;
 }
 .timeline h3 {
-  margin: 10px 0 15px;
+  margin: 6px 0 10px;
   font-size: 28px;
 }
 .timeline p {
@@ -670,7 +670,7 @@ p {
   padding-bottom: 0;
 }
 .work {
-  padding-bottom: 60px;
+  padding-bottom: 36px;
 }
 .concept-grid {
   display: grid;
@@ -834,11 +834,11 @@ p {
 .about-grid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
-  gap: 95px;
+  gap: 56px;
   align-items: center;
 }
 .about-art {
-  height: 390px;
+  height: 320px;
   background: #dce0d0;
   position: relative;
   overflow: hidden;
@@ -913,7 +913,7 @@ p {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 100px;
+  gap: 56px;
 }
 .contact h2,
 .contact h1 {
@@ -1034,7 +1034,7 @@ footer {
 }
 .page-intro {
   text-align: center;
-  padding: 95px 25px;
+  padding: 56px 25px;
   background: var(--paper);
 }
 .page-intro h1 {
@@ -1098,7 +1098,7 @@ footer {
     width: calc(100% - 42px);
   }
   .section {
-    padding: 52px 0;
+    padding: 36px 0;
   }
   .hero {
     height: 650px;
@@ -1183,7 +1183,7 @@ footer {
     letter-spacing: 0.7px;
   }
   .section-heading {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .section-heading p {
     font-size: 14px;
@@ -1194,7 +1194,12 @@ footer {
   .package {
     border-right: 0;
     border-bottom: 1px solid #ced1c3;
-    padding: 30px 15px 35px;
+    padding: 22px 15px 24px;
+  }
+  .package ul {
+    min-height: 0;
+    margin-top: 14px;
+    padding: 14px 0 16px;
   }
   .package:last-child {
     border-bottom: 0;
@@ -1255,13 +1260,13 @@ footer {
   .seo-note {
     align-items: flex-start;
     gap: 17px;
-    margin-top: 26px;
+    margin-top: 20px;
   }
   .seo-note p {
     font-size: 11px;
   }
   .timeline {
-    margin-top: 26px;
+    margin-top: 18px;
   }
   .timeline article {
     grid-template-columns: 44px 1fr;
@@ -1272,17 +1277,17 @@ footer {
   }
   .concept-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 24px;
   }
   .concept {
-    min-height: 290px;
+    min-height: 0;
   }
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 37px;
+    gap: 24px;
   }
   .about-art {
-    height: 310px;
+    height: 260px;
   }
   .about h2,
   .about h1 {
@@ -1293,7 +1298,7 @@ footer {
   }
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 26px;
   }
   .contact h1,
   .contact h2 {
@@ -1318,7 +1323,7 @@ footer {
     gap: 12px;
   }
   .page-intro {
-    padding: 65px 22px;
+    padding: 40px 22px;
   }
   .page-intro h1 {
     font-size: 48px;
@@ -1373,10 +1378,10 @@ footer {
 .extras {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  gap: 36px;
   max-width: 760px;
-  margin: 50px auto 0;
-  padding-top: 35px;
+  margin: 32px auto 0;
+  padding-top: 24px;
   border-top: 1px solid #ced1c3;
 }
 .extras h3 {
@@ -1421,7 +1426,7 @@ footer {
 @media (max-width: 760px) {
   .extras {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 24px;
   }
 }
 
@@ -1529,8 +1534,8 @@ footer {
 .svc-page-item {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 60px;
-  padding: 56px 0;
+  gap: 44px;
+  padding: 36px 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 110px;
 }
@@ -1609,7 +1614,7 @@ footer {
 }
 
 .addon-block {
-  margin-top: 44px;
+  margin-top: 28px;
 }
 
 .whatsapp-float {
@@ -1639,5 +1644,47 @@ footer {
     left: 14px;
     bottom: 14px;
     padding: 11px 15px;
+  }
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 0 0;
+  text-align: center;
+}
+.footer-cta a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  border-color: #25d366;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+}
+.footer-cta a.button:hover {
+  background: #1ebe5a;
+  border-color: #1ebe5a;
+}
+.footer-cta span {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .svc-cards {
+    gap: 16px;
+  }
+  .svc-card summary {
+    padding: 18px 20px 16px;
+  }
+  .svc-card-body {
+    padding: 14px 20px 18px;
+  }
+  .addon-block {
+    margin-top: 22px;
   }
 }
