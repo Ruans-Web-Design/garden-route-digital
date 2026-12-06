@@ -1,4 +1,4 @@
-# Ruan’s Web Design
+# Garden Route Digital
 
 Start with the [project handover](docs/HANDOVER.md) for approved pricing, design decisions, launch status, conversation transcript and source audit.
 

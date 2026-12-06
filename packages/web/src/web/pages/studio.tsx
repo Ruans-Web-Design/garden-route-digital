@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { client } from "../lib/api";
 import { Link, useLocation } from "wouter";
 import {
   ArrowUpRight,
@@ -7,20 +8,24 @@ import {
   Menu,
   X,
   Plus,
-  Download,
-  Monitor,
-  Smartphone,
-  Search,
+  Layers,
   ArrowRight,
+  PenLine,
+  MapPin,
+  type LucideIcon,
 } from "lucide-react";
 
-const brandName = "R&S Web-Design";
+const brandName = "Garden Route Digital";
 
 function BrandMark({ className }: { className: string }) {
   return (
     <Link href="/" className={`brand-lockup ${className}`}>
-      <img src="/images/rs-monogram.png" alt="" width={420} height={171} />
-      <span>{brandName}</span>
+      <img
+        src="/images/garden-route-digital-logo.png"
+        alt={brandName}
+        width={600}
+        height={600}
+      />
     </Link>
   );
 }
@@ -35,7 +40,7 @@ const packages = [
     features: [
       "Home + Contact",
       "Responsive, mobile-friendly design",
-      "Basic SEO foundations",
+      "Basic SEO & indexing submission",
       "Contact form",
     ],
   },
@@ -61,7 +66,7 @@ const packages = [
     features: [
       "Home + About + Services + Contact",
       "Responsive, mobile-friendly design",
-      "Basic SEO foundations",
+      "Basic SEO & indexing submission",
       "Clear enquiry-focused structure",
     ],
   },
@@ -77,7 +82,7 @@ const faqs = [
   ],
   [
     "Do I need to provide my own content?",
-    "Yes. You provide your business information, wording, logo and photographs. I help organise it into clear, useful pages. Additional writing or content work can be discussed separately.",
+    "Yes. You provide your business information, wording, logo and photographs. We help organise it into clear, useful pages. Additional writing or content work can be discussed separately.",
   ],
   [
     "Can I add more pages later?",
@@ -110,18 +115,82 @@ function SectionHead({
     </div>
   );
 }
+function PricingExtras() {
+  return (
+    <>
+      <div className="pricing-note">
+        <span>
+          <Check size={14} /> Basic SEO included in every package
+        </span>
+      </div>
+      <div className="extras">
+        <div id="extra-pages">
+          <h3>Extra Pages*</h3>
+          <ul>
+            <li>
+              <strong>LLM page</strong>
+              <span>
+                Gives AI assistants a clear, accurate summary of your business
+                so they describe it correctly.
+              </span>
+              <em>R150</em>
+            </li>
+            <li>
+              <strong>Testimonials page</strong>
+              <span>Shares client feedback in one trusted place.</span>
+              <em>R150</em>
+            </li>
+            <li>
+              <strong>Blog content page</strong>
+              <span>A page for articles and updates about your business.</span>
+              <em>R150</em>
+            </li>
+          </ul>
+          <p className="extras-note">
+            *Examples of extra pages that help your website be found. Each page
+            is R150. Prices in ZAR.
+          </p>
+        </div>
+        <div>
+          <h3>Google Business Profile</h3>
+          <ul>
+            <li>
+              <strong>Set up</strong>
+              <em>R300</em>
+              <span>
+                Once-off. Puts your business on Google Maps and search, so local
+                customers can find and contact you.
+              </span>
+            </li>
+            <li>
+              <strong>Optimization</strong>
+              <em>R150</em>
+              <span>
+                Once-off. Completes your details, categories and photos so you
+                appear for the searches that matter.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p className="fineprint">Once-off build fee plus monthly care.</p>
+    </>
+  );
+}
+
 function Pricing() {
   return (
     <section id="packages" className="section pricing">
       <div className="container">
         <SectionHead
           label="A SIMPLE START"
-          title="Good design. Clear pricing."
+          title="Good Design. Clear Pricing."
           text="A professional website doesn’t need to be complicated. Choose the space your business needs, and let’s make it feel like you."
         />
         <div className="package-grid">
           {packages.map((p, i) => (
             <article
+              id={p.name.toLowerCase()}
               className={"package " + (i === 1 ? "featured" : "")}
               key={p.name}
             >
@@ -160,59 +229,332 @@ function Pricing() {
             </article>
           ))}
         </div>
-        <div className="pricing-note">
-          <span>
-            <Check size={14} /> Basic SEO included in every package
-          </span>
-          <span>Extra pages from R150 · Prices in ZAR</span>
+        <PricingExtras />
+      </div>
+    </section>
+  );
+}
+
+function HomePackages() {
+  return (
+    <section id="packages" className="section pricing">
+      <div className="container">
+        <SectionHead
+          label="A SIMPLE START"
+          title="Good Design. Clear Pricing."
+          text="A professional website doesn’t need to be complicated. Choose the space your business needs, and let’s make it feel like you."
+        />
+        <div className="svc-cards">
+          {packages.map((p, i) => (
+            <details className="svc-card" key={p.name}>
+              <summary>
+                <div className="svc-card-top">
+                  <span>0{i + 1}</span>
+                  <span className="eyebrow">{p.pages}</span>
+                  <Plus size={16} className="svc-toggle" />
+                </div>
+                <span className="svc-title">{p.name}</span>
+                <span className="svc-short">{p.desc}</span>
+                <span className="svc-price-line">
+                  R{p.amount} once-off + R{p.monthly} / month
+                </span>
+              </summary>
+              <div className="svc-card-body">
+                <ul className="svc-list">
+                  {p.features.map((f) => (
+                    <li key={f}>
+                      <Check size={13} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  className={"button " + (i === 1 ? "solid" : "")}
+                  href={`/services#${p.name.toLowerCase()}`}
+                >
+                  Get a Quote
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </details>
+          ))}
+        </div>
+        <HomeAddOns />
+      </div>
+    </section>
+  );
+}
+
+function ContentPlans() {
+  return (
+    <section id="content" className="section pricing content-plans">
+      <div className="container">
+        <SectionHead
+          label="CONTENT WRITING"
+          title="Words Written by People."
+          text="Blogs and Google Business Profile posts written by a real person, never generated by AI. Every piece is sent to you for approval first."
+        />
+        <div className="extras">
+          <div>
+            <h3>Content Writing</h3>
+            <ul>
+              <li>
+                <strong>Blog post, 600 words</strong>
+                <span>Written by hand, per post.</span>
+                <em>R80</em>
+              </li>
+              <li>
+                <strong>Blog post, 1,200 words</strong>
+                <span>Written by hand, per post.</span>
+                <em>R150</em>
+              </li>
+            </ul>
+            <p className="extras-note">
+              Longer blogs and monthly content plans with blog writing are
+              quoted separately.
+            </p>
+          </div>
+          <div>
+            <h3>Google Business Profile Posts</h3>
+            <ul>
+              <li>
+                <strong>3 months, 4 posts per month</strong>
+                <span>
+                  12 posts in total. Each post targets a specific service or
+                  product, with an image and a link to it.
+                </span>
+                <em>R250</em>
+              </li>
+              <li>
+                <strong>3 months, 8 posts per month</strong>
+                <span>
+                  24 posts in total. Each post targets a specific service or
+                  product, with an image and a link to it.
+                </span>
+                <em>R450</em>
+              </li>
+            </ul>
+            <p className="extras-note">
+              Post lengths rotate between short posts of 80 to 100 words and
+              long posts of 150 to 300 words, in line with best practice.
+            </p>
+          </div>
         </div>
         <p className="fineprint">
-          Once-off build fee plus monthly care. Domain, email costs and tax
-          treatment are confirmed in your quote. Indexing and rankings are not
-          guaranteed.
+          Nothing is posted or uploaded until you have approved it.
         </p>
       </div>
     </section>
   );
 }
+type SubService = {
+  name: string;
+  price: string;
+  text: string;
+};
+
+type ServiceItem = {
+  slug: string;
+  title: string;
+  icon: LucideIcon;
+  short: string;
+  details: string;
+  items: string[];
+  price: string;
+  subs: SubService[];
+};
+
+const serviceList: ServiceItem[] = [
+  {
+    slug: "content-writing",
+    title: "Content Writing",
+    icon: PenLine,
+    short:
+      "Blogs written by a real person, never by AI. Every piece is sent to you for approval before it goes anywhere.",
+    details:
+      "Human-written blog posts that help your website be found and show what you know about your work. Nothing is published until you have approved it.",
+    items: [
+      "600-word blog posts",
+      "1,200-word blog posts",
+      "Monthly plans on request",
+    ],
+    price:
+      "600-word blog R80. 1,200-word blog R150. Longer blogs and monthly plans are quoted separately.",
+    subs: [
+      {
+        name: "600-word blog",
+        price: "R80 per post",
+        text: "Written by a real person, never by AI. Sent to you for approval first.",
+      },
+      {
+        name: "1,200-word blog",
+        price: "R150 per post",
+        text: "A longer, in-depth article, written by hand and approved by you before it goes live.",
+      },
+      {
+        name: "Longer blogs & monthly plans",
+        price: "Quoted separately",
+        text: "For longer articles or a monthly content plan with blog writing.",
+      },
+    ],
+  },
+  {
+    slug: "google-business-profile",
+    title: "Google Business Profile",
+    icon: MapPin,
+    short:
+      "Get found on Google Maps and in local searches, then keep your profile active with posts that link to what you offer.",
+    details:
+      "We set up or optimise your Google Business Profile, then plan posts with images and links to the specific services or products you want to be found for. Nothing is posted until you have approved it.",
+    items: ["Profile set up", "Optimization", "Posts with images and links"],
+    price:
+      "Set up R300 once-off. Optimization R150 once-off. 3-month post plans from R250.",
+    subs: [
+      {
+        name: "Set up",
+        price: "R300 once-off",
+        text: "Puts your business on Google Maps and search, so local customers can find and contact you.",
+      },
+      {
+        name: "Optimization",
+        price: "R150 once-off",
+        text: "Completes your details, categories and photos so you appear for the searches that matter.",
+      },
+      {
+        name: "3 months, 4 posts a month",
+        price: "R250",
+        text: "12 posts, each targeting a specific service or product, with an image and a link.",
+      },
+      {
+        name: "3 months, 8 posts a month",
+        price: "R450",
+        text: "24 posts, each targeting a specific service or product, with an image and a link.",
+      },
+    ],
+  },
+];
+
+const extraPagesAddOn: ServiceItem = {
+  slug: "extra-pages",
+  title: "Extra Pages",
+  icon: Layers,
+  short:
+    "Extra pages that help your website be found, trusted and understood. Each page is R150.",
+  details: "",
+  items: [],
+  price: "Each extra page R150.",
+  subs: [
+    {
+      name: "LLM page",
+      price: "R150",
+      text: "Gives AI assistants a clear, accurate summary of your business so they describe it correctly.",
+    },
+    {
+      name: "Testimonials page",
+      price: "R150",
+      text: "Shares client feedback in one trusted place.",
+    },
+    {
+      name: "Blog content page",
+      price: "R150",
+      text: "A page for articles and updates about your business.",
+    },
+  ],
+};
+
+const addOns: ServiceItem[] = [
+  extraPagesAddOn,
+  ...serviceList.filter((s) => s.slug === "google-business-profile"),
+  ...serviceList.filter((s) => s.slug === "content-writing"),
+];
+
+function HomeAddOns() {
+  return (
+    <div className="addon-block">
+      <SectionHead
+        label="ADD-ONS"
+        title="Extras for Any Package."
+        text="Pages, Google visibility and written content you can add to any package. Each one is quoted clearly, with no surprises."
+      />
+      <div className="svc-cards">
+        {addOns.map((s, i) => (
+          <details className="svc-card" key={s.slug}>
+            <summary>
+              <div className="svc-card-top">
+                <span>0{i + 1}</span>
+                <s.icon size={22} strokeWidth={1} />
+                <Plus size={16} className="svc-toggle" />
+              </div>
+              <span className="svc-title">{s.title}</span>
+              <span className="svc-short">{s.short}</span>
+            </summary>
+            <div className="svc-card-body">
+              <ul className="svc-subs">
+                {s.subs.map((sub) => (
+                  <li key={sub.name}>
+                    <strong>{sub.name}</strong>
+                    <em>{sub.price}</em>
+                    <span>{sub.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="button solid" href={`/services#${s.slug}`}>
+                Get a Quote
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p className="fineprint">Once-off build fee plus monthly care.</p>
+      <div className="seo-note">
+        <span className="asterisk">✳</span>
+        <p>
+          <strong>SEO isn’t an extra. It’s a foundation.</strong>
+          <br />
+          Every website includes the basics that help search engines understand
+          your business. No separate SEO package. No unrealistic promises.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function Services() {
   return (
     <section id="services" className="section services">
       <div className="container">
         <SectionHead
-          label="WHAT I CAN HELP WITH"
-          title="A little less complicated."
-          text="From your first website to a fresh start for an existing one. Practical design, considered details, and a person you can actually talk to."
+          label="WHAT WE CAN HELP WITH"
+          title="A Little Less Complicated."
+          text="Each service in detail, with what is included and what it costs."
         />
-        <div className="service-grid">
-          {[
-            {
-              icon: Monitor,
-              title: "Website design",
-              text: "Beautiful, purposeful websites that tell your story and make it easy for the right people to get in touch.",
-              items: "Business websites / Responsive layouts / Contact forms",
-            },
-            {
-              icon: Smartphone,
-              title: "Website improvements",
-              text: "An outdated website doesn’t have to stay that way. A fresh layout, clearer content, and a better mobile experience.",
-              items: "Design refreshes / Mobile usability / Website reviews",
-            },
-            {
-              icon: Search,
-              title: "Ongoing care",
-              text: "A website needs a little care after launch. Hosting, maintenance and support, so you can focus on your business.",
-              items: "Secure hosting / Maintenance / Direct support",
-            },
-          ].map((s, i) => (
-            <article key={s.title}>
-              <div className="service-num">
-                <span>0{i + 1}</span>
-                <s.icon size={23} strokeWidth={1} />
+        <div className="svc-page-list">
+          {serviceList.map((s, i) => (
+            <article id={s.slug} className="svc-page-item" key={s.slug}>
+              <div className="svc-page-head">
+                <div className="service-num">
+                  <span>0{i + 1}</span>
+                  <s.icon size={23} strokeWidth={1} />
+                </div>
+                <h3>{s.title}</h3>
+                <p className="svc-price">{s.price}</p>
               </div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <div className="service-items">{s.items}</div>
+              <div className="svc-page-body">
+                <p>{s.details}</p>
+                <ul className="svc-list">
+                  {s.items.map((item) => (
+                    <li key={item}>
+                      <Check size={13} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link className="button" href="/contact">
+                  Ask About {s.title}
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -230,31 +572,32 @@ function Services() {
     </section>
   );
 }
+
 function Process() {
   return (
     <section id="process" className="section process">
       <div className="container narrow">
         <SectionHead
           label="HOW WE GET THERE"
-          title="Made together. Built with care."
+          title="Made Together. Built with Care."
           text="No complicated jargon. No disappearing after the first call. Just a straightforward process from that first idea to your finished website."
         />
         <div className="timeline">
           {[
             [
-              "Let’s talk",
+              "Let’s Talk",
               "We start with your business, your people and what you need your website to do. Together, we find the right package and a clear direction.",
             ],
             [
-              "Make it feel like you",
-              "Your story becomes a considered design. I bring the pages together, making room for your content and the little details that set you apart.",
+              "Make It Feel Like You",
+              "Your story becomes a considered design. We bring the pages together, making room for your content and the little details that set you apart.",
             ],
             [
-              "Refine & get ready",
+              "Refine & Get Ready",
               "You review the website. We refine the details, test it across screen sizes, check the SEO basics, and get everything ready for launch.",
             ],
             [
-              "Launch. Then look after it.",
+              "Launch. Then Look After It.",
               "Your website goes live when you’re happy. Hosting and ongoing care keep it in good shape, with support whenever you need to discuss the next step.",
             ],
           ].map(([title, text], i) => (
@@ -280,7 +623,7 @@ const concepts = [
     name: "Field & Stem",
     type: "Plant shop",
     category: "Independent plant shop",
-    headline: "Bring the outside in.",
+    headline: "Bring the Outside In.",
     description: "Houseplants, thoughtful pots and advice to help them thrive.",
     action: "Explore the collection",
     nav: "Plants · Pots · Plant care",
@@ -294,7 +637,7 @@ const concepts = [
     name: "The Still House",
     type: "Cabin retreat",
     category: "A woodland hideaway",
-    headline: "A stay apart.",
+    headline: "A Stay Apart.",
     description: "An A-frame cabin made for quiet mornings and long weekends.",
     action: "Discover the cabin",
     nav: "The cabin · Around here",
@@ -311,7 +654,7 @@ function Work() {
       <div className="container">
         <SectionHead
           label="HOMEPAGE CONCEPTS"
-          title="Two businesses. Two different first impressions."
+          title="Two Businesses. Two Different First Impressions."
           text="A welcoming storefront and a quiet retreat, designed around different customer needs. These are design concepts, not client projects."
         />
         <div className="concept-grid">
@@ -366,30 +709,30 @@ function About({ full = false }: { full?: boolean }) {
         <div className="about-art">
           <img
             className="big-monogram"
-            src="/images/rs-monogram.png"
+            src="/images/garden-route-digital-logo.png"
             alt=""
-            width={420}
-            height={171}
+            width={600}
+            height={600}
           />
           <span className="about-art-label">INDEPENDENT BY DESIGN</span>
         </div>
         <div>
-          <span className="eyebrow">THE PERSON BEHIND THE PIXELS</span>
+          <span className="eyebrow">THE STUDIO BEHIND THE PIXELS</span>
           {full ? (
             <h1>
-              A personal approach.
+              A Personal Approach.
               <br />
-              <em>A purposeful website.</em>
+              <em>A Purposeful Website.</em>
             </h1>
           ) : (
             <h2>
-              Hi, I’m Ruan.
+              Hello, We’re Garden Route Digital.
               <br />
-              <em>Let’s make something good.</em>
+              <em>Let’s Make Something Good.</em>
             </h2>
           )}
           <p>
-            I’m building {brandName} around a simple idea: a small business
+            {brandName} is built around a simple idea: a small business
             deserves a website that feels professional, personal and easy to
             use.
           </p>
@@ -417,7 +760,7 @@ function FAQ() {
       <div className="container narrow">
         <SectionHead
           label="A FEW THINGS YOU MIGHT BE WONDERING"
-          title="Good questions. Straight answers."
+          title="Good Questions. Straight Answers."
         />
         <div>
           {faqs.map(([q, a]) => (
@@ -435,27 +778,29 @@ function FAQ() {
   );
 }
 function QuoteForm() {
-  const [preview, setPreview] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
   const selected =
     new URLSearchParams(window.location.search).get("package") || "";
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setPreview(true);
-  }
-  function download() {
-    const form = document.querySelector<HTMLFormElement>("#quote-form");
-    if (!form) return;
-    const data = new FormData(form);
-    const text =
-      `${brandName} — project brief\n\n` +
-      [...data].map(([k, v]) => `${k}: ${v}`).join("\n") +
-      "\n\nPreview only. This enquiry has not been sent.";
-    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "my-website-brief.txt";
-    a.click();
-    URL.revokeObjectURL(url);
+    const data = new FormData(e.currentTarget);
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+    setStatus("sending");
+    try {
+      await client.enquiries.submit({
+        name: text("Name"),
+        email: text("Email"),
+        business: text("Business"),
+        package: text("Package"),
+        project: text("Project"),
+      });
+      e.currentTarget.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
   return (
     <form id="quote-form" onSubmit={submit}>
@@ -518,23 +863,30 @@ function QuoteForm() {
         />
       </label>
       <p className="form-note">
-        Preview only: this form does not send or store your details. Contact
-        details are placeholders.{" "}
+        Your enquiry goes straight to our inbox.{" "}
         <Link href="/privacy">Privacy information</Link>
       </p>
-      <button className="button light" type="submit">
-        Preview my enquiry <ArrowUpRight size={16} />
+      <button
+        className="button light"
+        type="submit"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Send my enquiry"}{" "}
+        <ArrowUpRight size={16} />
       </button>
-      {preview && (
+      {status === "sent" && (
         <output className="form-result">
-          <strong>Your project brief is ready to review.</strong>
+          <strong>Thank you. Your enquiry has been sent.</strong>
+          <p>We’ll be in touch soon, usually within one working day.</p>
+        </output>
+      )}
+      {status === "error" && (
+        <output className="form-result">
+          <strong>Something went wrong.</strong>
           <p>
-            Nothing has been sent. You can save a copy while the studio’s real
-            contact details are being configured.
+            Your enquiry was not sent. Please try again, or email us at
+            g.routedigital@gmail.com.
           </p>
-          <button className="text-link" type="button" onClick={download}>
-            <Download size={15} /> Save my brief
-          </button>
         </output>
       )}
     </form>
@@ -548,15 +900,15 @@ function Contact({ full = false }: { full?: boolean }) {
           <span className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
           {full ? (
             <h1>
-              Have an idea?
+              Have an Idea?
               <br />
-              <em>Let’s bring it to life.</em>
+              <em>Let’s Bring It to Life.</em>
             </h1>
           ) : (
             <h2>
-              Have an idea?
+              Have an Idea?
               <br />
-              <em>Let’s bring it to life.</em>
+              <em>Let’s Bring It to Life.</em>
             </h2>
           )}
           <p>
@@ -564,13 +916,21 @@ function Contact({ full = false }: { full?: boolean }) {
             ask. Tell me a little about what you have in mind.
           </p>
           <div className="contact-details">
-            <span>CONTACT DETAILS / TO BE CONFIRMED</span>
+            <span>GET IN TOUCH</span>
             <p>
-              [Your email address]
+              <a href="mailto:g.routedigital@gmail.com">
+                g.routedigital@gmail.com
+              </a>
               <br />
-              [Your WhatsApp number]
+              <a
+                href="https://wa.me/27822090343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp +27 82 209 0343
+              </a>
               <br />
-              [Your location & service area]
+              Based on the Garden Route. Clients anywhere in South Africa.
             </p>
           </div>
           <span className="contact-signature">Let’s make something good.</span>
@@ -586,10 +946,15 @@ export default function Studio() {
   const [menu, setMenu] = useState(false);
   const home = location === "/";
   useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, [location]);
+  useEffect(() => {
     const titles: Record<string, string> = {
-      "/": "Websites with purpose",
+      "/": "Websites With Purpose",
       "/services": "Website Design Packages & Pricing",
-      "/about": "About Ruan",
+      "/about": "About Garden Route Digital",
       "/contact": "Start Your Website Project",
       "/privacy": "Privacy — Preview",
     };
@@ -638,9 +1003,9 @@ export default function Studio() {
               THOUGHTFULLY DESIGNED. SIMPLY BUILT.
             </span>
             <h1>
-              Small business.
+              Small Business.
               <br />
-              <em>Big possibilities.</em>
+              <em>Big Possibilities.</em>
             </h1>
             <p>
               Websites that feel like you.
@@ -700,14 +1065,14 @@ export default function Studio() {
                   FOR THE BUSINESSES BUILT WITH HEART
                 </span>
                 <h2>
-                  You do what you love.
+                  You Do What You Love.
                   <br />
-                  <em>I’ll help the world see it.</em>
+                  <em>We’ll Help the World See It.</em>
                 </h2>
                 <p>
                   You’ve put a lot into your business. Your website should
                   reflect that.
-                  <br className="desktop-break" /> I create thoughtful,
+                  <br className="desktop-break" /> We create thoughtful,
                   mobile-friendly websites that make a good first impression,
                   <br className="desktop-break" /> tell your story clearly, and
                   turn a curious visitor into a conversation.
@@ -721,8 +1086,7 @@ export default function Studio() {
                 </div>
               </div>
             </section>
-            <Pricing />
-            <Services />
+            <HomePackages />
             <Process />
             <Work />
             <About />
@@ -734,9 +1098,9 @@ export default function Studio() {
             <section className="page-intro">
               <span className="eyebrow">WEBSITES, WITHOUT THE OVERWHELM</span>
               <h1>
-                A place for your business
+                A Place for Your Business
                 <br />
-                <em>to grow.</em>
+                <em>to Grow.</em>
               </h1>
               <p>
                 Thoughtful design. Search-friendly foundations. Straightforward
@@ -744,6 +1108,7 @@ export default function Studio() {
               </p>
             </section>
             <Pricing />
+            <ContentPlans />
             <Services />
             <FAQ />
             <Contact />
@@ -759,11 +1124,12 @@ export default function Studio() {
         ) : location === "/privacy" ? (
           <section className="section container narrow legal">
             <span className="eyebrow">PRE-LAUNCH INFORMATION</span>
-            <h1>Your privacy matters.</h1>
+            <h1>Your Privacy Matters.</h1>
             <p>
-              This website is a preview. The enquiry form does not send or store
-              personal details. If you download a brief, it is created in your
-              browser and saved on your device.
+              When you send an enquiry, the details you enter (name, email,
+              business name, package interest and project details) are emailed
+              to our inbox. We do not store them on our website. We use them
+              only to respond to your enquiry.
             </p>
             <h2>Analytics</h2>
             <p>
@@ -771,11 +1137,11 @@ export default function Studio() {
               usage information. A final privacy notice and any appropriate
               tracking controls must be reviewed before public launch.
             </p>
-            <h2>Before launch</h2>
+            <h2>Before Launch</h2>
             <p>
-              Real business contact details, data retention practices, service
-              terms and the final privacy notice are still to be configured. Do
-              not submit sensitive personal information.
+              Data retention practices, service terms and the final privacy
+              notice are still to be configured. Do not submit sensitive personal
+              information.
             </p>
             <Link href="/contact" className="text-link">
               Back to your enquiry <ArrowUpRight size={16} />
@@ -783,7 +1149,7 @@ export default function Studio() {
           </section>
         ) : (
           <section className="section container narrow">
-            <h1>A little off the beaten path.</h1>
+            <h1>A Little Off the Beaten Path.</h1>
             <p>That page doesn’t exist.</p>
             <Link href="/" className="button">
               Back to home
