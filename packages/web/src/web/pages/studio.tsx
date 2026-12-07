@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { client } from "../lib/api";
 import { Link, useLocation } from "wouter";
+import { navigate } from "wouter/use-hash-location";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -18,8 +19,27 @@ import {
 } from "lucide-react";
 
 const brandName = "Garden Route Digital";
-// Base path when deployed under a sub-path (GitHub Pages); empty locally.
-const siteBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Routes live in the hash (#/services) so deep links work on GitHub Pages.
+// Section links such as "/#packages" or "/services#slug" go through goFragment.
+function goFragment(to: string) {
+  const [path, frag] = to.split("#");
+  if (path) navigate(path);
+  if (frag) {
+    setTimeout(
+      () => document.getElementById(frag)?.scrollIntoView({ block: "start" }),
+      120,
+    );
+  }
+}
+function fragProps(to: string) {
+  return {
+    href: "#" + to,
+    onClick: (e: React.MouseEvent) => {
+      e.preventDefault();
+      goFragment(to);
+    },
+  };
+}
 
 function BrandMark({ className }: { className: string }) {
   return (
@@ -272,13 +292,13 @@ function HomePackages() {
                     </li>
                   ))}
                 </ul>
-                <Link
+                <a
                   className={"button " + (i === 1 ? "solid" : "")}
-                  href={`/services#${p.name.toLowerCase()}`}
+                  {...fragProps(`/services#${p.name.toLowerCase()}`)}
                 >
                   Get a Quote
                   <ArrowUpRight size={15} />
-                </Link>
+                </a>
               </div>
             </details>
           ))}
@@ -502,10 +522,10 @@ function HomeAddOns() {
                   </li>
                 ))}
               </ul>
-              <Link className="button solid" href={`/services#${s.slug}`}>
+              <a className="button solid" {...fragProps(`/services#${s.slug}`)}>
                 Get a Quote
                 <ArrowUpRight size={15} />
-              </Link>
+              </a>
             </div>
           </details>
         ))}
@@ -789,7 +809,8 @@ function QuoteForm() {
     new URLSearchParams(window.location.search).get("package") || "";
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const text = (key: string) => String(data.get(key) ?? "").trim();
     setStatus("sending");
     try {
@@ -800,7 +821,7 @@ function QuoteForm() {
         package: text("Package"),
         project: text("Project"),
       });
-      e.currentTarget.reset();
+      form.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -950,9 +971,6 @@ export default function Studio() {
   const [menu, setMenu] = useState(false);
   const home = location === "/";
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
   }, [location]);
   useEffect(() => {
     const titles: Record<string, string> = {
@@ -971,7 +989,7 @@ export default function Studio() {
         : "Thoughtful website design for small businesses. Clear pricing, responsive layouts, basic SEO foundations and ongoing care.",
     );
     setMenu(false);
-    if (!window.location.hash) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, [location]);
   const nav = [
     ["Services", "/services"],
@@ -981,7 +999,7 @@ export default function Studio() {
   ];
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a className="skip-link" {...fragProps("#main")}>
         Skip to content
       </a>
       {home && (
@@ -1016,13 +1034,13 @@ export default function Studio() {
               <br />
               Built with purpose. Made to grow.
             </p>
-            <a className="button hero-button" href="#packages">
+            <a className="button hero-button" {...fragProps("/#packages")}>
               Find your starting point <ArrowUpRight size={16} />
             </a>
           </div>
           <div className="hero-bottom">
             <span>GOOD DESIGN STARTS WITH A CONVERSATION</span>
-            <a href="#intro" aria-label="Explore the website">
+            <a {...fragProps("#intro")} aria-label="Explore the website">
               <ArrowDown size={18} />
             </a>
             <span>YOUR NEXT CHAPTER, ONLINE</span>
@@ -1038,9 +1056,13 @@ export default function Studio() {
           <div className={"nav-links " + (menu ? "open" : "")}>
             {nav.map(([text, url]) => (
               <a
-                href={siteBase + url}
+                href={"#" + url}
                 key={text}
-                onClick={() => setMenu(false)}
+                onClick={(e) => {
+                  setMenu(false);
+                  e.preventDefault();
+                  goFragment(url);
+                }}
                 className={location === url ? "active" : ""}
               >
                 {text}
@@ -1177,9 +1199,12 @@ export default function Studio() {
           <div>
             <Link href="/privacy">Privacy</Link>
             <a
-              href={home ? "#top" : siteBase + "/"}
-              onClick={() => {
-                if (home) window.scrollTo({ top: 0, behavior: "smooth" });
+              href="#/"
+              onClick={(e) => {
+                if (home) {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
             >
               Back to top ↑
