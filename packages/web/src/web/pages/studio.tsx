@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { client } from "../lib/api";
 import { Link, useLocation } from "wouter";
 import { navigate } from "wouter/use-hash-location";
@@ -95,31 +95,142 @@ const packages = [
     ],
   },
 ];
-const faqs = [
-  [
-    "What does basic SEO include?",
-    "Page titles and descriptions, clear headings, readable URLs, image descriptions, internal links and a sitemap. Your website starts with a search-friendly foundation. Ongoing SEO campaigns are not part of the offer, and Google indexing or rankings cannot be guaranteed.",
-  ],
-  [
-    "What is the monthly fee for?",
-    "The monthly care fee covers hosting and ongoing website maintenance and support. The final scope, editing allowance, backup arrangements and cancellation terms will be agreed before a project starts. Domain and email costs will be confirmed separately.",
-  ],
-  [
-    "Do I need to provide my own content?",
-    "Yes. You provide your business information, wording, logo and photographs. We help organise it into clear, useful pages. Additional writing or content work can be discussed separately.",
-  ],
-  [
-    "Can I add more pages later?",
-    "Absolutely. Additional brochure pages are R150 per page. Complex features or pages may require a separate quote, agreed with you first.",
-  ],
-  [
-    "How long will my website take?",
-    "A delivery schedule is agreed once your content and project scope are ready. You will have a chance to review the design before launch.",
-  ],
-  [
-    "Are there any other costs?",
-    "Prices are in South African rand. Tax treatment, domain registration, renewal costs, email hosting and any custom features must be confirmed in your project quote. Nothing extra is added without agreement.",
-  ],
+function FaqLink({ to, children }: { to: string; children: string }) {
+  return <a {...fragProps(to)}>{children}</a>;
+}
+
+type Faq = { q: string; a: ReactNode };
+
+const homeFaqs: Faq[] = [
+  {
+    q: "What Is Included in Basic SEO?",
+    a: (
+      <>
+        Every website includes page titles and descriptions, clear headings,
+        readable URLs, image descriptions, internal links and a sitemap. Ongoing
+        SEO campaigns are separate, and no ranking on Google can be guaranteed.
+        See <FaqLink to="/services#packages">the packages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "How Much Does a Website Cost?",
+    a: (
+      <>
+        Packages start at R500 once-off plus R120 per month for hosting and
+        care. Standard is R750 plus R150 per month, and Growth is R1,000 plus
+        R180 per month. Compare them in <FaqLink to="/#packages">our packages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "What Is the Monthly Fee For?",
+    a: (
+      <>
+        The monthly care fee covers hosting and ongoing maintenance and support.
+        The editing allowance, backup arrangements and cancellation terms are
+        agreed before a project starts.
+      </>
+    ),
+  },
+  {
+    q: "Do I Need to Provide My Own Content?",
+    a: (
+      <>
+        Yes. You provide your business information, wording, logo and
+        photographs, and we organise them into clear pages. If you want help
+        writing, blogs are available from R80 per post through{" "}
+        <FaqLink to="/services#content-writing">content writing</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Can I Add More Pages Later?",
+    a: (
+      <>
+        Yes. Extra brochure pages are R150 each. Complex features or pages may
+        need a separate quote, agreed with you first. See{" "}
+        <FaqLink to="/services#extra-pages">extra pages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "How Long Does a Website Take?",
+    a: (
+      <>
+        A delivery schedule is agreed once your content and project scope are
+        ready. You review the design before launch. To start, use{" "}
+        <FaqLink to="/contact">the contact form</FaqLink>.
+      </>
+    ),
+  },
+];
+
+const servicesFaqs: Faq[] = [
+  {
+    q: "What Does Each Package Cost?",
+    a: (
+      <>
+        Starter is R500 once-off plus R120 per month. Standard is R750 plus R150
+        per month. Growth is R1,000 plus R180 per month. Prices are in South
+        African rand, and <FaqLink to="/services#packages">the packages</FaqLink>{" "}
+        list what each one includes.
+      </>
+    ),
+  },
+  {
+    q: "Is Basic SEO Included in Every Package?",
+    a: (
+      <>
+        Yes. Page titles and descriptions, clear headings, readable URLs, image
+        descriptions, internal links and a sitemap come with every website. An
+        ongoing SEO campaign is a separate service and is not part of the offer.
+      </>
+    ),
+  },
+  {
+    q: "How Much Does Google Business Profile Cost?",
+    a: (
+      <>
+        Set-up is R300 once-off and optimisation is R150 once-off. Three-month
+        post plans are R250 for 4 posts a month or R450 for 8. Nothing is posted
+        until you approve it. See{" "}
+        <FaqLink to="/services#google-business-profile">Google Business Profile</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "How Much Do Blog Posts Cost?",
+    a: (
+      <>
+        A 600-word blog post is R80 and a 1,200-word post is R150, both written
+        by a person and approved by you before publishing. Longer articles and
+        monthly plans are quoted separately. See{" "}
+        <FaqLink to="/services#content-writing">content writing</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Can I Add Extra Pages?",
+    a: (
+      <>
+        Yes. Each extra page is R150. Examples are an LLM page, a testimonials
+        page and a blog content page. See{" "}
+        <FaqLink to="/services#extra-pages">extra pages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Are There Any Other Costs?",
+    a: (
+      <>
+        Domain registration, renewals, email hosting and custom features are
+        confirmed in your project quote. Nothing extra is added without your
+        agreement. To ask about your project, use{" "}
+        <FaqLink to="/contact">the contact form</FaqLink>.
+      </>
+    ),
+  },
 ];
 
 function SectionHead({
@@ -695,7 +806,7 @@ function About({ full = false }: { full?: boolean }) {
     </section>
   );
 }
-function FAQ() {
+function FAQ({ items }: { items: Faq[] }) {
   return (
     <section className="section faq">
       <div className="container narrow">
@@ -704,13 +815,13 @@ function FAQ() {
           title="Good Questions. Straight Answers."
         />
         <div>
-          {faqs.map(([q, a]) => (
-            <details key={q}>
+          {items.map((item) => (
+            <details key={item.q}>
               <summary>
-                {q}
+                <h3>{item.q}</h3>
                 <Plus size={17} />
               </summary>
-              <p>{a}</p>
+              <p>{item.a}</p>
             </details>
           ))}
         </div>
@@ -1033,7 +1144,7 @@ export default function Studio() {
             <Process />
             <Work />
             <About />
-            <FAQ />
+            <FAQ items={homeFaqs} />
             <Contact />
           </>
         ) : location === "/services" ? (
@@ -1052,7 +1163,7 @@ export default function Studio() {
             </section>
             <Pricing />
             <Services />
-            <FAQ />
+            <FAQ items={servicesFaqs} />
             <Contact />
           </>
         ) : location === "/about" ? (

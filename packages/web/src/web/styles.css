@@ -1688,3 +1688,15 @@ footer {
 .extras.extras-single {
   grid-template-columns: 1fr;
 }
+
+.faq summary h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.faq details p a {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
