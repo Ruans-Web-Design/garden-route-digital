@@ -13,8 +13,12 @@ import {
   ArrowRight,
   PenLine,
   MapPin,
+  Mail,
   MessageCircle,
   Phone,
+  Instagram,
+  Facebook,
+  Linkedin,
   type LucideIcon,
 } from "lucide-react";
 
@@ -1058,6 +1062,177 @@ function Contact({ full = false }: { full?: boolean }) {
   );
 }
 
+// Social profile links. Add each URL once the account exists (for example
+// "https://www.instagram.com/yourhandle"). Leave a value as "" until then:
+// the icon still shows, muted, but is not a link.
+const socialLinks = {
+  instagram: "",
+  facebook: "",
+  linkedin: "",
+};
+const socialItems: {
+  name: string;
+  key: keyof typeof socialLinks;
+  icon: LucideIcon;
+}[] = [
+  { name: "Instagram", key: "instagram", icon: Instagram },
+  { name: "Facebook", key: "facebook", icon: Facebook },
+  { name: "LinkedIn", key: "linkedin", icon: Linkedin },
+];
+function SocialLinks({ className = "" }: { className?: string }) {
+  return (
+    <ul className={`social-links ${className}`.trim()}>
+      {socialItems.map(({ name, key, icon: Icon }) => {
+        const url = socialLinks[key];
+        return (
+          <li key={key}>
+            {url ? (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Garden Route Digital on ${name}`}
+                title={name}
+              >
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="social-pending" title={`${name} coming soon`}>
+                <Icon size={18} aria-hidden="true" />
+                <span className="sr-only">{name} link coming soon</span>
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const contactFaqs: Faq[] = [
+  {
+    q: "How Quickly Will You Reply?",
+    a: (
+      <>
+        Enquiries sent through the form usually get a reply within one working
+        day. If you have a quick question, WhatsApp is a good place to start.
+      </>
+    ),
+  },
+  {
+    q: "Do I Need a Plan Before I Get in Touch?",
+    a: (
+      <>
+        No. A rough idea is enough. Tell us about your business, what you want
+        the website to do, and anything you already have. We will help shape
+        the rest.
+      </>
+    ),
+  },
+  {
+    q: "Which Way Should I Reach Out?",
+    a: (
+      <>
+        Use the form for a project or a detailed question. Use WhatsApp for a
+        quick question, or call if you would rather talk it through.
+      </>
+    ),
+  },
+  {
+    q: "Is My Information Private?",
+    a: (
+      <>
+        Your enquiry goes to our inbox and is not stored on this website. We
+        only use your details to reply to you. Read{" "}
+        <Link href="/privacy">the privacy information</Link>.
+      </>
+    ),
+  },
+];
+
+function ContactPage() {
+  return (
+    <>
+      <section className="page-intro contact-intro">
+        <span className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h1>
+          Have an Idea?
+          <br />
+          <em>Let’s Bring It to Life.</em>
+        </h1>
+        <p>
+          A first website, a fresh start, or a question you’ve been meaning to
+          ask. Choose whichever way is easiest for you to reach out.
+        </p>
+      </section>
+      <section className="section contact-methods-section">
+        <div className="container">
+          <ul className="contact-methods">
+            <li className="contact-method">
+              <Mail size={22} aria-hidden="true" />
+              <h2>Email</h2>
+              <p>Best for a detailed enquiry, or to send files and examples.</p>
+              <a href="mailto:g.routedigital@gmail.com">
+                g.routedigital@gmail.com
+              </a>
+            </li>
+            <li className="contact-method">
+              <MessageCircle size={22} aria-hidden="true" />
+              <h2>WhatsApp</h2>
+              <p>Best for a quick question or a short conversation.</p>
+              <a
+                href="https://wa.me/27822090343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +27 82 209 0343
+              </a>
+            </li>
+            <li className="contact-method">
+              <Phone size={22} aria-hidden="true" />
+              <h2>Phone</h2>
+              <p>Best if you would rather talk it through.</p>
+              <a href="tel:+27822090343">+27 82 209 0343</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="enquiry" className="contact section">
+        <div className="container contact-grid">
+          <div>
+            <span className="eyebrow">SEND AN ENQUIRY</span>
+            <h2>
+              Tell Us About
+              <br />
+              <em>Your Business.</em>
+            </h2>
+            <p>
+              Share as much or as little as you like. The more we know, the more
+              useful our first reply will be.
+            </p>
+            <span className="contact-steps-title">WHAT HAPPENS NEXT</span>
+            <ol className="contact-steps">
+              <li>We read your enquiry and reply within one working day.</li>
+              <li>We talk through your goals and which package suits you.</li>
+              <li>If it feels right, we agree on the details and begin.</li>
+            </ol>
+            <div className="contact-details">
+              <span>SERVICE AREA</span>
+              <p>Based on the Garden Route. Clients anywhere in South Africa.</p>
+            </div>
+            <div className="contact-details">
+              <span>FOLLOW ALONG</span>
+              <SocialLinks />
+            </div>
+          </div>
+          <QuoteForm />
+        </div>
+      </section>
+      <FAQ items={contactFaqs} />
+    </>
+  );
+}
+
 export default function Studio() {
   const [location] = useLocation();
   const [menu, setMenu] = useState(false);
@@ -1236,7 +1411,7 @@ export default function Studio() {
             <Contact />
           </>
         ) : location === "/contact" ? (
-          <Contact full />
+          <ContactPage />
         ) : location === "/privacy" ? (
           <section className="section container narrow legal">
             <span className="eyebrow">PRE-LAUNCH INFORMATION</span>
@@ -1280,6 +1455,17 @@ export default function Studio() {
             <Phone size={16} aria-hidden="true" />
             Call +27 82 209 0343
           </a>
+          <div className="footer-contact">
+            <a
+              href="https://wa.me/27822090343"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              WhatsApp +27 82 209 0343
+            </a>
+            <SocialLinks />
+          </div>
         </div>
         <div className="container footer-inner">
           <BrandMark className="footer-brand" />
