@@ -1085,7 +1085,6 @@ export default function Studio() {
   }, [location]);
   const nav = [
     ["Services", "/services"],
-    ["Process", "/#process"],
     ["About", "/about"],
   ];
   return (
