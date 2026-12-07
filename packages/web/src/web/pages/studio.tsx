@@ -1217,8 +1217,11 @@ function ContactPage() {
               <li>If it feels right, we agree on the details and begin.</li>
             </ol>
             <div className="contact-details">
-              <span>SERVICE AREA</span>
-              <p>Based on the Garden Route. Clients anywhere in South Africa.</p>
+              <span>LOCATION</span>
+              <p>
+                Based in George on the Garden Route. We work online, so clients
+                anywhere in South Africa can work with us.
+              </p>
             </div>
             <div className="contact-details">
               <span>FOLLOW ALONG</span>
