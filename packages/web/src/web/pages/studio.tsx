@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 
 const brandName = "Garden Route Digital";
+// Base path when deployed under a sub-path (GitHub Pages); empty locally.
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function BrandMark({ className }: { className: string }) {
   return (
@@ -1036,7 +1038,7 @@ export default function Studio() {
           <div className={"nav-links " + (menu ? "open" : "")}>
             {nav.map(([text, url]) => (
               <a
-                href={url}
+                href={siteBase + url}
                 key={text}
                 onClick={() => setMenu(false)}
                 className={location === url ? "active" : ""}
@@ -1175,7 +1177,7 @@ export default function Studio() {
           <div>
             <Link href="/privacy">Privacy</Link>
             <a
-              href={home ? "#top" : "/"}
+              href={home ? "#top" : siteBase + "/"}
               onClick={() => {
                 if (home) window.scrollTo({ top: 0, behavior: "smooth" });
               }}
