@@ -1273,38 +1273,6 @@ function ContactPage() {
           ask. Choose whichever way is easiest for you to reach out.
         </p>
       </section>
-      <section className="section contact-methods-section">
-        <div className="container">
-          <ul className="contact-methods">
-            <li className="contact-method">
-              <Mail size={22} aria-hidden="true" />
-              <h2>Email</h2>
-              <p>Best for a detailed enquiry, or to send files and examples.</p>
-              <a href="mailto:g.routedigital@gmail.com">
-                g.routedigital@gmail.com
-              </a>
-            </li>
-            <li className="contact-method">
-              <MessageCircle size={22} aria-hidden="true" />
-              <h2>WhatsApp</h2>
-              <p>Best for a quick question or a short conversation.</p>
-              <a
-                href="https://wa.me/27822090343"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                +27 82 209 0343
-              </a>
-            </li>
-            <li className="contact-method">
-              <Phone size={22} aria-hidden="true" />
-              <h2>Phone</h2>
-              <p>Best if you would rather talk it through.</p>
-              <a href="tel:+27822090343">+27 82 209 0343</a>
-            </li>
-          </ul>
-        </div>
-      </section>
       <section id="enquiry" className="contact section">
         <div className="container contact-grid">
           <div>
@@ -1337,6 +1305,38 @@ function ContactPage() {
             </div>
           </div>
           <QuoteForm />
+        </div>
+      </section>
+      <section className="section contact-methods-section">
+        <div className="container">
+          <ul className="contact-methods">
+            <li className="contact-method">
+              <Mail size={22} aria-hidden="true" />
+              <h2>Email</h2>
+              <p>Best for a detailed enquiry, or to send files and examples.</p>
+              <a href="mailto:g.routedigital@gmail.com">
+                g.routedigital@gmail.com
+              </a>
+            </li>
+            <li className="contact-method">
+              <MessageCircle size={22} aria-hidden="true" />
+              <h2>WhatsApp</h2>
+              <p>Best for a quick question or a short conversation.</p>
+              <a
+                href="https://wa.me/27822090343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +27 82 209 0343
+              </a>
+            </li>
+            <li className="contact-method">
+              <Phone size={22} aria-hidden="true" />
+              <h2>Phone</h2>
+              <p>Best if you would rather talk it through.</p>
+              <a href="tel:+27822090343">+27 82 209 0343</a>
+            </li>
+          </ul>
         </div>
       </section>
       <FAQ items={contactFaqs} />
