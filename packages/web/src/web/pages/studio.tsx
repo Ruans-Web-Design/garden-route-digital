@@ -1160,6 +1160,7 @@ function Contact({ full = false }: { full?: boolean }) {
               <br />
               Based in the Garden Route. Clients anywhere in South Africa.
             </p>
+            <SocialLinks />
           </div>
           <span className="contact-signature">Let’s make something good.</span>
         </div>
@@ -1566,24 +1567,18 @@ export default function Studio() {
             <Phone size={16} aria-hidden="true" />
             Call +27 82 209 0343
           </a>
-          <div className="footer-contact">
-            <a
-              href="https://wa.me/27822090343"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp +27 82 209 0343
-            </a>
-            <SocialLinks />
-          </div>
         </div>
         <div className="container footer-inner">
-          <BrandMark className="footer-brand" />
-          <span>
-            © {new Date().getFullYear()} {brandName}
-          </span>
-          <div>
+          <div className="footer-left">
+            <BrandMark className="footer-brand" />
+            <Link href="/" className="footer-created">
+              Created by {brandName}
+            </Link>
+          </div>
+          <div className="footer-right">
+            <span>
+              © {new Date().getFullYear()} {brandName}
+            </span>
             <Link href="/privacy">Privacy</Link>
             <a
               href="#/"

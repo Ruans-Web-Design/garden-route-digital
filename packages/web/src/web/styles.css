@@ -1888,3 +1888,32 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer bottom row: brand + creator left, copyright + links bottom right */
+.footer-left,
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+}
+.footer-right {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.footer-created {
+  color: #EFE7D8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-created:hover,
+.footer-created:focus-visible {
+  color: #FFFFFF;
+}
+@media (max-width: 760px) {
+  .footer-left,
+  .footer-right {
+    justify-content: center;
+    margin-left: 0;
+  }
+}
