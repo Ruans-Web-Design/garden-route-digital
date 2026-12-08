@@ -4,7 +4,7 @@
 - Brand: "Garden Route Digital" only. Do not use "GRD", "GR-Digital", or R&S / Ruan's names in copy.
 - Voice: "we". No personal name in copy.
 - Contact: g.routedigital@gmail.com. WhatsApp: https://wa.me/27822090343.
-- Positioning: "Based on the Garden Route. Clients anywhere in South Africa."
+- Positioning: "Based in the Garden Route. Clients anywhere in South Africa."
 
 ## Pricing (unchanged)
 - Starter: R500 once-off + R120/mo (2 pages).

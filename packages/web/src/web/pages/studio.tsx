@@ -242,7 +242,7 @@ const aboutFaqs: Faq[] = [
     q: "Who Is Garden Route Digital?",
     a: (
       <>
-        We are an independent web design studio based on the Garden Route. We
+        We are an independent web design studio in the Garden Route. We
         build professional, mobile-friendly websites for small businesses, with
         clear pricing and personal support. Read{" "}
         <FaqLink to="/about#process">how we work</FaqLink>.
@@ -253,7 +253,7 @@ const aboutFaqs: Faq[] = [
     q: "Do You Work With Clients Outside the Garden Route?",
     a: (
       <>
-        Yes. We are based on the Garden Route, and clients anywhere in South
+        Yes. We are in the Garden Route, and clients anywhere in South
         Africa are welcome. Start with <FaqLink to="/contact">the contact form</FaqLink>.
       </>
     ),
@@ -1051,7 +1051,7 @@ function Contact({ full = false }: { full?: boolean }) {
                 WhatsApp +27 82 209 0343
               </a>
               <br />
-              Based on the Garden Route. Clients anywhere in South Africa.
+              Based in the Garden Route. Clients anywhere in South Africa.
             </p>
           </div>
           <span className="contact-signature">Let’s make something good.</span>
@@ -1219,7 +1219,7 @@ function ContactPage() {
             <div className="contact-details">
               <span>LOCATION</span>
               <p>
-                Based in George on the Garden Route. We work online, so clients
+                Based in George, in the Garden Route. We work online, so clients
                 anywhere in South Africa can work with us.
               </p>
             </div>
