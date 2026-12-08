@@ -144,7 +144,7 @@ const homeFaqs: Faq[] = [
       <>
         Yes. You provide your business information, wording, logo and
         photographs, and we organise them into clear pages. If you want help
-        writing, blogs are available from R80 per post through{" "}
+        writing, blogs start at R750 for a 500-word post through{" "}
         <FaqLink to="/services#content-writing">content writing</FaqLink>.
       </>
     ),
@@ -208,9 +208,9 @@ const servicesFaqs: Faq[] = [
     q: "How Much Do Blog Posts Cost?",
     a: (
       <>
-        A 600-word blog post is R80 and a 1,200-word post is R150, both written
-        by a person and approved by you before publishing. Longer articles and
-        monthly plans are quoted separately. See{" "}
+        Blog posts are priced by length, from R750 for 500 words to R2,500 for
+        2,000 words. Every post is written by a person and approved by you
+        before publishing. Monthly plans are quoted separately. See{" "}
         <FaqLink to="/services#content-writing">content writing</FaqLink>.
       </>
     ),
@@ -496,27 +496,42 @@ const serviceList: ServiceItem[] = [
     details:
       "Human-written blog posts that help your website be found and show what you know about your work. Nothing is published until you have approved it.",
     items: [
-      "600-word blog posts",
-      "1,200-word blog posts",
+      "500 to 2,000-word blog posts",
+      "Priced by length",
       "Monthly plans on request",
     ],
     price:
-      "600-word blog R80. 1,200-word blog R150. Longer blogs and monthly plans are quoted separately.",
+      "500-word blog R750. 750-word blog R1,000. 1,000-word blog R1,500. 1,500-word blog R2,000. 2,000-word blog R2,500. Monthly plans are quoted separately.",
     subs: [
       {
-        name: "600-word blog",
-        price: "R80 per post",
+        name: "500-word blog",
+        price: "R750",
         text: "Written by a real person, never by AI. Sent to you for approval first.",
       },
       {
-        name: "1,200-word blog",
-        price: "R150 per post",
-        text: "A longer, in-depth article, written by hand and approved by you before it goes live.",
+        name: "750-word blog",
+        price: "R1,000",
+        text: "Written by a real person, never by AI. Sent to you for approval first.",
       },
       {
-        name: "Longer blogs & monthly plans",
+        name: "1,000-word blog",
+        price: "R1,500",
+        text: "A fuller article, written by hand and approved by you before it goes live.",
+      },
+      {
+        name: "1,500-word blog",
+        price: "R2,000",
+        text: "An in-depth article, written by hand and approved by you before it goes live.",
+      },
+      {
+        name: "2,000-word blog",
+        price: "R2,500",
+        text: "Our longest blog, written by hand and approved by you before it goes live.",
+      },
+      {
+        name: "Monthly content plans",
         price: "Quoted separately",
-        text: "For longer articles or a monthly content plan with blog writing.",
+        text: "For a regular schedule of blog writing.",
       },
     ],
   },
