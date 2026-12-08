@@ -1187,9 +1187,28 @@ const socialItems: {
   { name: "Facebook", key: "facebook", icon: Facebook },
   { name: "LinkedIn", key: "linkedin", icon: Linkedin },
 ];
-function SocialLinks({ className = "" }: { className?: string }) {
+function SocialLinks({
+  className = "",
+  withWhatsApp = false,
+}: {
+  className?: string;
+  withWhatsApp?: boolean;
+}) {
   return (
     <ul className={`social-links ${className}`.trim()}>
+      {withWhatsApp && (
+        <li>
+          <a
+            href="https://wa.me/27822090343"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Garden Route Digital on WhatsApp"
+            title="WhatsApp"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+          </a>
+        </li>
+      )}
       {socialItems.map(({ name, key, icon: Icon }) => {
         const url = socialLinks[key];
         return (
@@ -1662,6 +1681,7 @@ export default function Studio() {
             <Link href="/" className="footer-created">
               Created by {brandName}
             </Link>
+            <SocialLinks withWhatsApp className="footer-social" />
           </div>
           <div className="footer-right">
             <span>
