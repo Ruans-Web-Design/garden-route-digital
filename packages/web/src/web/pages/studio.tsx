@@ -253,8 +253,9 @@ const aboutFaqs: Faq[] = [
     q: "Do You Work With Clients Outside the Garden Route?",
     a: (
       <>
-        Yes. We are in the Garden Route, and clients anywhere in South
-        Africa are welcome. Start with <FaqLink to="/contact">the contact form</FaqLink>.
+        Yes. We work with people outside the Garden Route too. If you can
+        reach us, we can schedule a call or consultation. Start with{" "}
+        <FaqLink to="/contact">the contact form</FaqLink>.
       </>
     ),
   },
