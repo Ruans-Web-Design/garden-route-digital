@@ -1344,6 +1344,92 @@ function ContactPage() {
   );
 }
 
+const consentKey = "grd-analytics-consent";
+const consentReopenEvent = "grd-consent-reopen";
+
+function readConsent(): "accepted" | "denied" | null {
+  try {
+    const stored = window.localStorage.getItem(consentKey);
+    return stored === "accepted" || stored === "denied" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+function writeConsent(value: "accepted" | "denied") {
+  try {
+    window.localStorage.setItem(consentKey, value);
+  } catch {
+    // Storage unavailable: the banner will show again next visit.
+  }
+}
+// Runs the blocked analytics script (marked in vite/__plugins) once accepted.
+function enableAnalytics() {
+  const blocked = document.querySelector<HTMLScriptElement>(
+    'script[data-consent="analytics"]',
+  );
+  if (!blocked) return;
+  const script = document.createElement("script");
+  for (const attr of Array.from(blocked.attributes)) {
+    if (attr.name === "type" || attr.name === "data-consent") continue;
+    script.setAttribute(attr.name, attr.value);
+  }
+  blocked.replaceWith(script);
+}
+
+function PrivacyConsent() {
+  // undefined = not checked yet, so nothing flashes before we know the choice.
+  const [choice, setChoice] = useState<"accepted" | "denied" | null | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    const stored = readConsent();
+    setChoice(stored);
+    if (stored === "accepted") enableAnalytics();
+    const reopen = () => setChoice(null);
+    window.addEventListener(consentReopenEvent, reopen);
+    return () => window.removeEventListener(consentReopenEvent, reopen);
+  }, []);
+  if (choice !== null) return null;
+  const save = (value: "accepted" | "denied") => {
+    writeConsent(value);
+    if (value === "accepted") enableAnalytics();
+    setChoice(value);
+  };
+  return (
+    <section
+      className="consent-banner"
+      aria-labelledby="consent-title"
+      aria-describedby="consent-text"
+    >
+      <div className="consent-copy">
+        <h2 id="consent-title">Your privacy choice</h2>
+        <p id="consent-text">
+          We would like to use analytics to collect technical information about
+          how visitors use this website, such as your browser, device and the
+          pages you view. Analytics only runs if you accept. Read more in our{" "}
+          <Link href="/privacy">privacy information</Link>.
+        </p>
+      </div>
+      <div className="consent-actions">
+        <button
+          type="button"
+          className="consent-deny"
+          onClick={() => save("denied")}
+        >
+          Deny
+        </button>
+        <button
+          type="button"
+          className="consent-accept"
+          onClick={() => save("accepted")}
+        >
+          Accept
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export default function Studio() {
   const [location] = useLocation();
   const [menu, setMenu] = useState(false);
@@ -1536,9 +1622,11 @@ export default function Studio() {
             </p>
             <h2>Analytics</h2>
             <p>
-              The hosting platform’s default analytics may collect technical
-              usage information. A final privacy notice and any appropriate
-              tracking controls must be reviewed before public launch.
+              When you first visit, you can accept or deny analytics. If you
+              accept, the hosting platform’s analytics collect technical usage
+              information, such as your browser, device and the pages you view.
+              If you deny, no analytics runs. You can change your choice at any
+              time with “Privacy settings” in the footer.
             </p>
             <h2>Before Launch</h2>
             <p>
@@ -1580,6 +1668,13 @@ export default function Studio() {
               © {new Date().getFullYear()} {brandName}
             </span>
             <Link href="/privacy">Privacy</Link>
+            <button
+              type="button"
+              className="footer-link-button"
+              onClick={() => window.dispatchEvent(new Event(consentReopenEvent))}
+            >
+              Privacy settings
+            </button>
             <a
               href="#/"
               onClick={(e) => {
@@ -1604,6 +1699,7 @@ export default function Studio() {
         <MessageCircle size={18} aria-hidden="true" />
         <span>WhatsApp</span>
       </a>
+      <PrivacyConsent />
     </>
   );
 }

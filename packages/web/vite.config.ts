@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import path from "path";
@@ -8,6 +8,23 @@ import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin";
 import ports from "../../__ports.cjs";
 
 const root = path.resolve(__dirname, "../..");
+
+// Holds the platform analytics script (runable.js) until the visitor accepts
+// analytics in the consent banner. The script stays in the page, but browsers
+// do not run a text/plain script; enableAnalytics() in studio.tsx runs it.
+function analyticsConsentGatePlugin(): Plugin {
+  return {
+    name: "analytics-consent-gate",
+    enforce: "post",
+    transformIndexHtml(html) {
+      return html.replace(
+        /<script([^>]*)src="\/runable\.js"([^>]*)><\/script>/,
+        (_match, before: string, after: string) =>
+          `<script${before}src="/runable.js"${after} type="text/plain" data-consent="analytics"></script>`,
+      );
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root, "");
@@ -23,6 +40,7 @@ export default defineConfig(({ mode }) => {
       runableAnalyticsPlugin(),
       tailwind(),
       assetOptimizerPlugin(),
+      analyticsConsentGatePlugin(),
     ],
     resolve: {
       alias: {
