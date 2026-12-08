@@ -1842,3 +1842,49 @@ footer {
   white-space: nowrap;
   border: 0;
 }
+
+/* About page: vision, mission, background, contact methods */
+.about-details {
+  background: #F4EEE2;
+}
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.about-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 28px;
+  border-top: 3px solid #353a32;
+  background: #FBF7EF;
+  color: #22373B;
+}
+.about-pillar-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #6B5A3E;
+}
+.about-pillar h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.about-pillar p {
+  margin: 0;
+}
+.about-contact .contact-method h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.about-contact .contact-method a {
+  color: #22373B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .about-pillars,
+  .about-contact .contact-methods {
+    grid-template-columns: 1fr;
+  }
+}

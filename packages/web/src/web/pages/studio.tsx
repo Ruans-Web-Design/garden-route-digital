@@ -12,6 +12,7 @@ import {
   Layers,
   ArrowRight,
   PenLine,
+  Send,
   MapPin,
   Mail,
   MessageCircle,
@@ -875,6 +876,111 @@ function About({ full = false }: { full?: boolean }) {
     </section>
   );
 }
+function AboutDetails() {
+  return (
+    <>
+      <section className="section about-details">
+        <div className="container">
+          <SectionHead
+            label="WHO WE ARE"
+            title="Why We Do What We Do."
+            text="A small studio with a clear direction, and clear answers about how we work."
+          />
+          <div className="about-pillars">
+            <article className="about-pillar">
+              <span className="about-pillar-label">OUR VISION</span>
+              <h3>Every Small Business Deserves a Website It Can Be Proud Of.</h3>
+              <p>
+                A website should tell your story clearly, load well on a phone,
+                and be easy for the right customers to find. We want small
+                businesses across the Garden Route and beyond to have that
+                without the confusion.
+              </p>
+            </article>
+            <article className="about-pillar">
+              <span className="about-pillar-label">OUR MISSION</span>
+              <h3>Thoughtful Websites, Clear Pricing, Real Support.</h3>
+              <p>
+                We design professional, mobile-friendly websites with basic SEO
+                included, clear packages, and personal support from the first
+                conversation through to launch and beyond.
+              </p>
+            </article>
+            <article className="about-pillar">
+              <span className="about-pillar-label">OUR BACKGROUND</span>
+              <h3>An Independent Studio in George.</h3>
+              <p>
+                Garden Route Digital is an independent web design studio based in
+                George, in the Garden Route. We work with small businesses
+                online, so clients anywhere in South Africa can work with us.
+                You speak directly with the studio from the first conversation
+                to launch.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <Work />
+      <section className="section about-contact">
+        <div className="container">
+          <SectionHead
+            label="CONTACT"
+            title="All the Ways to Reach Us."
+            text="Choose whichever is easiest for you. We usually reply within one working day."
+          />
+          <ul className="contact-methods">
+            <li className="contact-method">
+              <Mail size={22} aria-hidden="true" />
+              <h3>Email</h3>
+              <p>Best for a detailed enquiry, or to send files and examples.</p>
+              <a href="mailto:g.routedigital@gmail.com">
+                g.routedigital@gmail.com
+              </a>
+            </li>
+            <li className="contact-method">
+              <MessageCircle size={22} aria-hidden="true" />
+              <h3>WhatsApp</h3>
+              <p>Best for a quick question or a short conversation.</p>
+              <a
+                href="https://wa.me/27822090343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +27 82 209 0343
+              </a>
+            </li>
+            <li className="contact-method">
+              <Phone size={22} aria-hidden="true" />
+              <h3>Phone</h3>
+              <p>Best if you would rather talk it through.</p>
+              <a href="tel:+27822090343">+27 82 209 0343</a>
+            </li>
+            <li className="contact-method">
+              <Send size={22} aria-hidden="true" />
+              <h3>Enquiry form</h3>
+              <p>Best if you want to describe your project in your own words.</p>
+              <Link href="/contact#enquiry">Send an enquiry</Link>
+            </li>
+            <li className="contact-method">
+              <MapPin size={22} aria-hidden="true" />
+              <h3>Location</h3>
+              <p>
+                Based in George, in the Garden Route. We work online, so clients
+                anywhere in South Africa can work with us.
+              </p>
+            </li>
+            <li className="contact-method">
+              <Instagram size={22} aria-hidden="true" />
+              <h3>Social media</h3>
+              <p>Follow along for updates and new work.</p>
+              <SocialLinks />
+            </li>
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
 function FAQ({ items }: { items: Faq[] }) {
   return (
     <section className="section faq">
@@ -1410,6 +1516,7 @@ export default function Studio() {
         ) : location === "/about" ? (
           <>
             <About full />
+            <AboutDetails />
             <Process />
             <FAQ items={aboutFaqs} />
             <Contact />
