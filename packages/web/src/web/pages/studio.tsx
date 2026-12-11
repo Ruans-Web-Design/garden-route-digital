@@ -923,10 +923,10 @@ function AboutDetails() {
             </article>
             <article className="about-pillar">
               <span className="about-pillar-label">OUR BACKGROUND</span>
-              <h3>Independent, Based in George.</h3>
+              <h3>Independent, Based in the Garden Route.</h3>
               <p>
                 Garden Route Digital is an independent web design business based in
-                George, in the Garden Route. We work with small businesses
+                the Garden Route. We work with small businesses
                 online, so clients anywhere in South Africa can work with us.
                 You speak directly with us from the first conversation
                 to launch.
@@ -980,7 +980,7 @@ function AboutDetails() {
               <MapPin size={22} aria-hidden="true" />
               <h3>Location</h3>
               <p>
-                Based in George, in the Garden Route. We work online, so clients
+                Based in the Garden Route. We work online, so clients
                 anywhere in South Africa can work with us.
               </p>
             </li>
@@ -1329,7 +1329,7 @@ function ContactPage() {
             <div className="contact-details">
               <span>LOCATION</span>
               <p>
-                Based in George, in the Garden Route. We work online, so clients
+                Based in the Garden Route. We work online, so clients
                 anywhere in South Africa can work with us.
               </p>
             </div>
