@@ -1511,7 +1511,6 @@ export default function Studio() {
           <div className="hero-overlay" />
           <div className="hero-top">
             <BrandMark className="hero-brand" />
-            <span className="hero-top-note">INDEPENDENT WEB DESIGN</span>
             <Link className="hero-contact" href="/contact">
               LET’S TALK <ArrowUpRight size={14} />
             </Link>
