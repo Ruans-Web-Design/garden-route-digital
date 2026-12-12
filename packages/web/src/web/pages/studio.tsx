@@ -1189,8 +1189,8 @@ function Contact({ full = false }: { full?: boolean }) {
 // "https://www.instagram.com/yourhandle"). Leave a value as "" until then:
 // the icon still shows, muted, but is not a link.
 const socialLinks = {
-  instagram: "",
-  facebook: "",
+  instagram: "https://www.instagram.com/gardenroutedigital/",
+  facebook: "https://www.facebook.com/people/Garden-Route-Digital/61597136804858/",
   linkedin: "",
 };
 const socialItems: {
