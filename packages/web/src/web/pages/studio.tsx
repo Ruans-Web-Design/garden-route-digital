@@ -19,7 +19,6 @@ import {
   Phone,
   Instagram,
   Facebook,
-  Linkedin,
   type LucideIcon,
 } from "lucide-react";
 
@@ -326,8 +325,8 @@ const aboutFaqs: Faq[] = [
     q: "Do You Work With Clients Outside the Garden Route?",
     a: (
       <>
-        Yes. We work with people outside the Garden Route too. If you can
-        reach us, we can schedule a call or consultation. Start with{" "}
+        Yes. We work online, so we work with clients all over South Africa.
+        Our main focus is the Garden Route area. Start with{" "}
         <FaqLink to="/contact">the contact form</FaqLink>.
       </>
     ),
@@ -1262,7 +1261,6 @@ function Contact({ full = false }: { full?: boolean }) {
 const socialLinks = {
   instagram: "https://www.instagram.com/gardenroutedigital/",
   facebook: "https://www.facebook.com/people/Garden-Route-Digital/61597136804858/",
-  linkedin: "",
 };
 const socialItems: {
   name: string;
@@ -1271,7 +1269,6 @@ const socialItems: {
 }[] = [
   { name: "Instagram", key: "instagram", icon: Instagram },
   { name: "Facebook", key: "facebook", icon: Facebook },
-  { name: "LinkedIn", key: "linkedin", icon: Linkedin },
 ];
 function SocialLinks({
   className = "",
