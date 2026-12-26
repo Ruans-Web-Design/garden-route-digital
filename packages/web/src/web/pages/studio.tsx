@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { client } from "../lib/api";
 import { Link, useLocation } from "wouter";
 import { navigate } from "wouter/use-hash-location";
 import {
@@ -1089,31 +1088,33 @@ function FAQ({ items }: { items: Faq[] }) {
     </section>
   );
 }
+const whatsAppNumber = "27822090343";
 function QuoteForm() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "opened">("idle");
   const selected =
     new URLSearchParams(window.location.search).get("package") || "";
-  async function submit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     const text = (key: string) => String(data.get(key) ?? "").trim();
-    setStatus("sending");
-    try {
-      await client.enquiries.submit({
-        name: text("Name"),
-        email: text("Email"),
-        business: text("Business"),
-        package: text("Package"),
-        project: text("Project"),
-      });
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
+    const message = [
+      "Hi Garden Route Digital, I'd like to enquire about a website.",
+      "",
+      `Name: ${text("Name")}`,
+      `Email: ${text("Email") || "-"}`,
+      `Business: ${text("Business") || "-"}`,
+      `Interested in: ${text("Package") || "Not sure yet"}`,
+      "",
+      text("Project"),
+    ].join("\n");
+    window.open(
+      `https://wa.me/${whatsAppNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    form.reset();
+    setStatus("opened");
   }
   return (
     <form id="quote-form" onSubmit={submit}>
@@ -1129,13 +1130,12 @@ function QuoteForm() {
           />
         </label>
         <label>
-          Email address
+          Email address (optional)
           <input
             type="email"
             aria-label="Email address"
             name="Email"
             placeholder="you@yourbusiness.co.za"
-            required
             autoComplete="email"
           />
         </label>
@@ -1176,29 +1176,18 @@ function QuoteForm() {
         />
       </label>
       <p className="form-note">
-        Your enquiry goes straight to our inbox.{" "}
+        Your enquiry opens in WhatsApp, so it goes straight to us.{" "}
         <Link href="/privacy">Privacy information</Link>
       </p>
-      <button
-        className="button light"
-        type="submit"
-        disabled={status === "sending"}
-      >
-        {status === "sending" ? "Sending…" : "Send my enquiry"}{" "}
-        <ArrowUpRight size={16} />
+      <button className="button light" type="submit">
+        Send on WhatsApp <ArrowUpRight size={16} />
       </button>
-      {status === "sent" && (
+      {status === "opened" && (
         <output className="form-result">
-          <strong>Thank you. Your enquiry has been sent.</strong>
-          <p>We’ll be in touch soon, usually within one working day.</p>
-        </output>
-      )}
-      {status === "error" && (
-        <output className="form-result">
-          <strong>Something went wrong.</strong>
+          <strong>WhatsApp should have opened with your enquiry.</strong>
           <p>
-            Your enquiry was not sent. Please try again, or email us at
-            g.routedigital@gmail.com.
+            Press send there to reach us. If nothing opened, message us on
+            +27 82 209 0343.
           </p>
         </output>
       )}
@@ -1352,8 +1341,8 @@ const contactFaqs: Faq[] = [
     q: "Is My Information Private?",
     a: (
       <>
-        Your enquiry goes to our inbox and is not stored on this website. We
-        only use your details to reply to you. Read{" "}
+        Your enquiry is sent to us on WhatsApp and is not stored on this
+        website. We only use your details to reply to you. Read{" "}
         <Link href="/privacy">the privacy information</Link>.
       </>
     ),
@@ -1742,10 +1731,10 @@ export default function Studio() {
             <span className="eyebrow">PRE-LAUNCH INFORMATION</span>
             <h1>Your Privacy Matters.</h1>
             <p>
-              When you send an enquiry, the details you enter (name, email,
-              business name, package interest and project details) are emailed
-              to our inbox. We do not store them on our website. We use them
-              only to respond to your enquiry.
+              When you send an enquiry, the details you enter (name, email if
+              you add one, business name, package interest and project details)
+              are sent to us in a WhatsApp message. We do not store them on our
+              website. We use them only to respond to your enquiry.
             </p>
             <h2>Analytics</h2>
             <p>
