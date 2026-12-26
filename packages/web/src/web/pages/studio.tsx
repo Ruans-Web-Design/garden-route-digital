@@ -910,6 +910,19 @@ function About({ full = false }: { full?: boolean }) {
           <Link href="/contact" className="text-link">
             Let’s talk about your idea <ArrowUpRight size={16} />
           </Link>
+          {full && (
+            <p>
+              Happy with the work?{" "}
+              <a
+                className="text-link"
+                href="https://g.page/r/CRAKIsSgKqvyEBM/review"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Leave us a Google review <ArrowUpRight size={16} />
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -1739,6 +1752,20 @@ export default function Studio() {
             <span>
               © {new Date().getFullYear()} {brandName}
             </span>
+            <a
+              href="https://g.page/r/CRAKIsSgKqvyEBM/review"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Leave a review
+            </a>
+            <a
+              href="https://share.google/GobGSkRwA48hj1mtX"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Find us on Google
+            </a>
             <Link href="/privacy">Privacy</Link>
             <button
               type="button"
