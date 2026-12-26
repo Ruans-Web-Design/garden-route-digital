@@ -1767,6 +1767,7 @@ export default function Studio() {
               Find us on Google
             </a>
             <Link href="/privacy">Privacy</Link>
+            <a href={asset("llms-info/")}>LLMs info</a>
             <button
               type="button"
               className="footer-link-button"
