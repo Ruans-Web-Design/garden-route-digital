@@ -21,6 +21,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+// Public files live under Vite's base path, which is "/" locally and
+// "/garden-route-digital/" on GitHub Pages. Root-absolute paths break there.
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 const brandName = "Garden Route Digital";
 // Routes live in the hash (#/services) so deep links work on GitHub Pages.
 // Section links such as "/#packages" or "/services#slug" go through goFragment.
@@ -48,7 +52,7 @@ function BrandMark({ className }: { className: string }) {
   return (
     <Link href="/" className={`brand-lockup ${className}`}>
       <img
-        src="/images/garden-route-digital-logo.png"
+        src={asset("images/garden-route-digital-logo.png")}
         alt={brandName}
         width={600}
         height={600}
@@ -833,7 +837,7 @@ const concepts = [
     description: "Houseplants, thoughtful pots and advice to help them thrive.",
     action: "Explore the collection",
     nav: "Plants · Pots · Plant care",
-    image: "/images/field-and-stem.webp",
+    image: asset("images/field-and-stem.webp"),
     alt: "Houseplants in terracotta pots by a sunlit window",
     credit:
       "https://unsplash.com/photos/a-table-topped-with-lots-of-potted-plants-TvUmgksyJ_8",
@@ -847,7 +851,7 @@ const concepts = [
     description: "An A-frame cabin made for quiet mornings and long weekends.",
     action: "Discover the cabin",
     nav: "The cabin · Around here",
-    image: "/images/the-still-house.webp",
+    image: asset("images/the-still-house.webp"),
     alt: "An A-frame cabin tucked into a clearing in the woods",
     credit:
       "https://unsplash.com/photos/a-small-cabin-in-the-middle-of-a-forest-STB9w0fjxxc",
@@ -915,7 +919,7 @@ function About({ full = false }: { full?: boolean }) {
         <div className="about-art">
           <img
             className="big-monogram"
-            src="/images/garden-route-digital-logo.png"
+            src={asset("images/garden-route-digital-logo.png")}
             alt=""
             width={600}
             height={600}
@@ -1585,7 +1589,7 @@ export default function Studio() {
         <header className="hero">
           <img
             className="hero-image"
-            src="/images/coast.jpg"
+            src={asset("images/coast.jpg")}
             alt="Quiet coastal dunes and ocean at sunset"
             width="1920"
             height="1280"
