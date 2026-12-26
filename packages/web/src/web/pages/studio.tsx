@@ -9,7 +9,6 @@ import {
   X,
   Plus,
   Layers,
-  ArrowRight,
   PenLine,
   Send,
   MapPin,
@@ -827,87 +826,39 @@ function Process() {
     </section>
   );
 }
-const concepts = [
-  {
-    variant: "botanical",
-    name: "Field & Stem",
-    type: "Plant shop",
-    category: "Independent plant shop",
-    headline: "Bring the Outside In.",
-    description: "Houseplants, thoughtful pots and advice to help them thrive.",
-    action: "Explore the collection",
-    nav: "Plants · Pots · Plant care",
-    image: asset("images/field-and-stem.webp"),
-    alt: "Houseplants in terracotta pots by a sunlit window",
-    credit:
-      "https://unsplash.com/photos/a-table-topped-with-lots-of-potted-plants-TvUmgksyJ_8",
-  },
-  {
-    variant: "retreat",
-    name: "The Still House",
-    type: "Cabin retreat",
-    category: "A woodland hideaway",
-    headline: "A Stay Apart.",
-    description: "An A-frame cabin made for quiet mornings and long weekends.",
-    action: "Discover the cabin",
-    nav: "The cabin · Around here",
-    image: asset("images/the-still-house.webp"),
-    alt: "An A-frame cabin tucked into a clearing in the woods",
-    credit:
-      "https://unsplash.com/photos/a-small-cabin-in-the-middle-of-a-forest-STB9w0fjxxc",
-  },
-] as const;
-
+const sheilaSiteUrl =
+  "https://ruans-web-design.github.io/sheila-joncks-designer-cakes/";
 function Work() {
   return (
     <section id="work" className="section work">
       <div className="container">
         <SectionHead
-          label="HOMEPAGE CONCEPTS"
-          title="Two Businesses. Two Different First Impressions."
-          text="A welcoming storefront and a quiet retreat, designed around different customer needs. These are design concepts, not client projects."
+          label="CLIENT PROJECT"
+          title="Sheila Jonck’s Designer Cakes."
+          text="Custom cakes by Sheila Jonck for every occasion. A live website for a home bakery in George, built to show the cake gallery and make enquiries easy."
         />
-        <div className="concept-grid">
-          {concepts.map((concept, index) => (
-            <figure className="concept-figure" key={concept.variant}>
-              <div className={`concept ${concept.variant}`}>
-                <img
-                  className="concept-photo"
-                  src={concept.image}
-                  alt={concept.alt}
-                  width={1280}
-                  height={853}
-                  loading="lazy"
-                />
-                <div className="mock-nav">
-                  <strong>{concept.name}</strong>
-                  <span>{concept.nav}</span>
-                </div>
-                <div className="mock-content">
-                  <p className="mock-category">{concept.category}</p>
-                  <p className="mock-title">{concept.headline}</p>
-                  <p className="mock-description">{concept.description}</p>
-                  <span className="mock-cta">
-                    {concept.action} <ArrowRight size={13} aria-hidden="true" />
-                  </span>
-                </div>
-              </div>
-              <figcaption className="concept-caption">
-                <span className="concept-index">0{index + 1}</span>
-                <div>
-                  <h3>{concept.name}</h3>
-                  <p>{concept.type} / Homepage concept</p>
-                </div>
-                <a
-                  href={concept.credit}
-                  aria-label={`Photo source for ${concept.name}`}
-                >
-                  Photo credit <ArrowUpRight size={12} aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <figure className="project-figure">
+          <a href={sheilaSiteUrl} target="_blank" rel="noopener noreferrer">
+            <img
+              className="project-photo"
+              src={asset("images/sheila-jonck-designer-cakes.jpg")}
+              alt="Homepage of the Sheila Jonck’s Designer Cakes website, showing a custom birthday cake"
+              width={1280}
+              height={860}
+              loading="lazy"
+            />
+          </a>
+          <figcaption className="concept-caption">
+            <span className="concept-index">01</span>
+            <div>
+              <h3>Sheila Jonck’s Designer Cakes</h3>
+              <p>Home bakery / Client website</p>
+            </div>
+            <a href={sheilaSiteUrl} target="_blank" rel="noopener noreferrer">
+              Visit the website <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

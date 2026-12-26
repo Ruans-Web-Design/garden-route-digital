@@ -2009,3 +2009,24 @@ footer {
     flex: 1;
   }
 }
+
+.project-figure {
+  margin: 0;
+  min-width: 0;
+}
+.project-figure a {
+  display: block;
+}
+.project-figure figcaption a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #1E3A3F26;
+  box-shadow: 0 12px 28px #28302714;
+}
