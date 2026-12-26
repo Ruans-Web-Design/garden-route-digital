@@ -1,6 +1,5 @@
 import type { RouterClient } from "@orpc/server";
 import { createApp } from "./__core/app";
-import { enquiries } from "./routes/enquiries";
 import { ping } from "./routes/ping";
 
 // API features are oRPC procedures, one file per feature in ./routes/,
@@ -11,7 +10,6 @@ import { ping } from "./routes/ping";
 // Patterns and examples: skills/app/references/api.md
 export const router = {
   ping,
-  enquiries,
 };
 
 export type AppRouter = typeof router;

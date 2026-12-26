@@ -7,7 +7,6 @@
 - Before launch: real contacts, domain/canonicals/sitemap, robots indexing enablement, actual enquiry delivery and final terms/privacy.
 
 ## Before the domain goes live (enquiry form)
-- Enquiries are emailed only (no database). Sent from GMAIL_ADDRESS via GMAIL_APP_PASSWORD to g.routedigital@gmail.com.
-- [ ] Revoke the app password shared in chat and create a new one; update GMAIL_APP_PASSWORD in `.env`.
+- Enquiry form now opens a prefilled WhatsApp message to +27 82 209 0343. The email route and nodemailer were removed.
+- [ ] Revoke the Gmail app password shared in chat (no longer used by the site; delete GMAIL_* from `.env` once revoked).
 - [ ] Test one real enquiry end to end: form submit, email arrives at g.routedigital@gmail.com.
-- [ ] Once a domain is verified, optionally switch sendEmail to Resend with EMAIL_FROM on that domain.
