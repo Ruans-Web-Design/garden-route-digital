@@ -112,9 +112,9 @@ const homeFaqs: Faq[] = [
     a: (
       <>
         Every website includes page titles and descriptions, clear headings,
-        readable URLs, image descriptions, internal links and a sitemap. Ongoing
-        SEO campaigns are separate, and no ranking on Google can be guaranteed.
-        See <FaqLink to="/services#packages">the packages</FaqLink>.
+        readable URLs, image descriptions, internal links and a sitemap. No
+        ranking on Google can be guaranteed. See{" "}
+        <FaqLink to="/services#packages">the packages</FaqLink>.
       </>
     ),
   },
@@ -169,6 +169,37 @@ const homeFaqs: Faq[] = [
       </>
     ),
   },
+  {
+    q: "Do You Offer Website Design in George?",
+    a: (
+      <>
+        Yes. Garden Route Digital is based in the Garden Route and works with
+        small businesses in George. We also work online, so clients elsewhere
+        in South Africa can work with us too. Start with{" "}
+        <FaqLink to="/contact">the contact form</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Is Affordable Website Design Possible for a Small Business?",
+    a: (
+      <>
+        Yes. Packages start at R500 once-off, with R120 a month for hosting and
+        care. Basic SEO is included when your website is built. Compare the{" "}
+        <FaqLink to="/services#packages">affordable website design packages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Do You Offer Website Design and Hosting?",
+    a: (
+      <>
+        Yes. Hosting is included in the monthly care fee, along with ongoing
+        maintenance and support. Your domain registration and renewals are
+        confirmed in your project quote.
+      </>
+    ),
+  },
 ];
 
 const servicesFaqs: Faq[] = [
@@ -188,8 +219,8 @@ const servicesFaqs: Faq[] = [
     a: (
       <>
         Yes. Page titles and descriptions, clear headings, readable URLs, image
-        descriptions, internal links and a sitemap come with every website. An
-        ongoing SEO campaign is a separate service and is not part of the offer.
+        descriptions, internal links and a sitemap come with every website you
+        have built by us.
       </>
     ),
   },
@@ -233,6 +264,47 @@ const servicesFaqs: Faq[] = [
         confirmed in your project quote. Nothing extra is added without your
         agreement. To ask about your project, use{" "}
         <FaqLink to="/contact">the contact form</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "What Are the Website Design Prices in South Africa?",
+    a: (
+      <>
+        Prices are in South African rand. Starter is R500 once-off plus R120 a
+        month, Standard is R750 plus R150, and Growth is R1,000 plus R180. Compare{" "}
+        <FaqLink to="/services#packages">the website design packages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Do You Offer Website Design for Small Businesses?",
+    a: (
+      <>
+        Yes. We build business websites for small businesses that need a
+        professional, mobile-friendly site with clear pricing and personal
+        support. See{" "}
+        <FaqLink to="/services#packages">the packages</FaqLink>.
+      </>
+    ),
+  },
+  {
+    q: "Do You Offer Website Maintenance?",
+    a: (
+      <>
+        Yes. The monthly care fee covers hosting, ongoing maintenance and
+        support, so your website stays in good shape after launch. Editing
+        allowances and cancellation terms are agreed before a project starts.
+      </>
+    ),
+  },
+  {
+    q: "Do You Help With Google Business Profile Optimisation?",
+    a: (
+      <>
+        Yes. Set-up is R300 once-off and optimisation is R150 once-off. Nothing
+        is posted until you approve it. See{" "}
+        <FaqLink to="/services#google-business-profile">Google Business Profile</FaqLink>.
       </>
     ),
   },
@@ -647,10 +719,10 @@ function HomeAddOns() {
       <div className="seo-note">
         <span className="asterisk">✳</span>
         <p>
-          <strong>SEO isn’t an extra. It’s a foundation.</strong>
+          <strong>Basic SEO is included.</strong>
           <br />
           Every website includes the basics that help search engines understand
-          your business. No separate SEO package. No unrealistic promises.
+          your business. No unrealistic promises.
         </p>
       </div>
     </div>
@@ -698,11 +770,10 @@ function Services() {
         <div className="seo-note">
           <span className="asterisk">✳</span>
           <p>
-            <strong>SEO isn’t an extra. It’s a foundation.</strong>
+            <strong>Basic SEO is included.</strong>
             <br />
             Every website includes the basics that help search engines
-            understand your business. No separate SEO package. No unrealistic
-            promises.
+            understand your business. No unrealistic promises.
           </p>
         </div>
       </div>
@@ -1471,20 +1542,46 @@ export default function Studio() {
   useEffect(() => {
   }, [location]);
   useEffect(() => {
-    const titles: Record<string, string> = {
-      "/": "Websites With Purpose",
-      "/services": "Website Design Packages & Pricing",
-      "/about": "About Garden Route Digital",
-      "/contact": "Start Your Website Project",
-      "/privacy": "Privacy — Preview",
+    // Each route has one target keyword (see keyword plan). Titles stay under
+    // ~60 characters and descriptions under ~160 so they are not truncated.
+    const pageMeta: Record<string, { title: string; description: string }> = {
+      "/": {
+        // target: website design George
+        title: "Website Design George | Garden Route Digital",
+        description:
+          "Website design in George for small businesses. Mobile-friendly websites from R500 once-off, with basic SEO included and ongoing care.",
+      },
+      "/services": {
+        // target: website design packages
+        title: "Website Design Packages & Prices | Garden Route Digital",
+        description:
+          "Website design packages from R500 once-off plus R120 a month, with basic SEO included. Compare Starter, Standard and Growth.",
+      },
+      "/about": {
+        // target: website design company
+        title: "Website Design Company | Garden Route Digital",
+        description:
+          "Garden Route Digital is an independent web design business in the Garden Route, building clear, mobile-friendly websites for small businesses.",
+      },
+      "/contact": {
+        // target: web designer in George
+        title: "Web Designer in George | Garden Route Digital",
+        description:
+          "Contact Garden Route Digital, a web designer in George. Send an enquiry, WhatsApp or call to talk through your small business website.",
+      },
+      "/privacy": {
+        title: "Privacy Information | Garden Route Digital",
+        description:
+          "How Garden Route Digital handles enquiry details, analytics choices and your privacy.",
+      },
     };
-    document.title = `${titles[location] || "Page not found"} | ${brandName}`;
+    const current = pageMeta[location];
+    document.title = current?.title ?? "Page Not Found | Garden Route Digital";
     const meta = document.querySelector('meta[name="description"]');
     meta?.setAttribute(
       "content",
-      location === "/services"
-        ? "Mobile-friendly website packages from R500 once-off plus R120 per month. Basic SEO included in every package."
-        : "Thoughtful website design for small businesses. Clear pricing, responsive layouts, basic SEO foundations and ongoing care.",
+      current?.description ??
+        "Website design for small businesses in George and the Garden Route.",
     );
     setMenu(false);
     window.scrollTo(0, 0);
@@ -1525,9 +1622,9 @@ export default function Studio() {
               <em>Big Possibilities.</em>
             </h1>
             <p>
-              Websites that feel like you.
+              Website design in George for small businesses.
               <br />
-              Built with purpose. Made to grow.
+              Websites that feel like you. Built with purpose. Made to grow.
             </p>
             <a className="button hero-button" {...fragProps("/#packages")}>
               Find your starting point <ArrowUpRight size={16} />
